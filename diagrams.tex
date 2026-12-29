@@ -1,0 +1,88 @@
+% Explanatory diagrams, drawn in TikZ (no data behind them except the stated exponents).
+\newcommand{\figtimes}{%
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=7cm,y=0.62cm,font=\small]
+  \foreach \y/\name in {3/{$I_2$},2/{$I_3$},1/{$I_4$, $I_5$, $I_6,\dots$}} {\node[anchor=east] at (-0.02,\y) {\name};}
+  \draw[line width=5pt,black!75] (0,3) -- (1.5,3);
+  \draw[line width=5pt,black!20] (0,2) -- (0.5,2);
+  \draw[line width=5pt,black!75] (0.5,2) -- (1.5,2);
+  \draw[line width=5pt,black!20] (0,1) -- (1,1);
+  \draw[line width=5pt,black!75] (1,1) -- (1.5,1);
+  \draw[->] (0,0.2) -- (1.6,0.2) node[right] {$\tau$};
+  \foreach \x/\t in {0/0,0.5/{\frac12},1/1,1.5/{\frac32}} {\draw (\x,0.3) -- (\x,0.1) node[below] {$\t$};}
+  \draw[dashed] (0.5,0.2) -- (0.5,3.5);
+  \draw[dashed] (1,0.2) -- (1,3.5);
+\end{tikzpicture}
+\caption{When the sign of each information quantity of single qubits settles. Dark: the sign is the
+one a graph gives, with high probability. Light: the sign follows the couplings and takes both
+values. For an odd number of at least five qubits the law changes also at $\tau=\frac12$, though the sign stays random. For fixed regions the entropies lie in
+the holographic cone to the right of $\tau=\frac12$ (\cref{thm:threshold}).}\label{fig:times}
+\end{figure}}
+
+\newcommand{\figmechanisms}{%
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\small,q/.style={circle,draw,thick,minimum size=6mm,inner sep=0pt}]
+  \begin{scope}
+    \node[q] (a) at (90:1.3) {$a$}; \node[q] (b) at (210:1.3) {$b$}; \node[q] (c) at (330:1.3) {$c$};
+    \draw[very thick] (a) -- node[left] {$x$} (b) -- node[below] {$z$} (c) -- node[right] {$y$} (a);
+    \node at (0,-1.6) {direct: $x^2y^2+x^2z^2+y^2z^2\ge0$};
+  \end{scope}
+  \begin{scope}[xshift=6.4cm]
+    \node[q] (a) at (90:1.3) {$a$}; \node[q] (b) at (210:1.3) {$b$}; \node[q] (c) at (330:1.3) {$c$};
+    \node[draw,dashed,rounded corners,inner sep=4pt] (bath) at (2.3,0.45) {other qubits};
+    \draw[very thick] (a) -- node[left] {$x$} (b);
+    \draw[very thick] (a) -- node[right] {$y$} (c);
+    \draw[thick,dashed] (b) .. controls (0,-1.55) and (2.2,-1.3) .. (bath);
+    \draw[thick,dashed] (c) -- (bath);
+    \node at (0.5,-1.6) {through the bath: $g\,xy$, either sign};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two contributions to $-I_3$ for three qubits. On the left only the couplings among the
+three enter. On the right two of them are used, and the third link is a correlation that $b$ and $c$
+acquire through all the other qubits. The first is smaller than the second below $\tau=\frac12$ and
+larger above.}\label{fig:mechanisms}
+\end{figure}}
+
+\newcommand{\figtour}{%
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\small,v/.style={circle,draw,thick,fill=black!18,minimum size=5.5mm,inner sep=0pt},
+  w/.style={circle,draw,thick,fill=white,minimum size=5.5mm,inner sep=0pt}]
+  \begin{scope}
+    \node[v] (a) at (90:1.3) {$a$}; \node[v] (b) at (210:1.3) {$b$}; \node[v] (c) at (330:1.3) {$c$};
+    \node[w] at (30:1.3) {$d$}; \node[w] at (150:1.3) {$e$}; \node[w] at (270:1.3) {$f$};
+    \draw[very thick,dashed] (a) -- (b) -- (c) -- (a);
+    \node at (0,-2) {$P_{ab}P_{bc}P_{ca}$};
+  \end{scope}
+  \draw[->,thick] (2.0,0) -- node[above] {three differences} (4.4,0);
+  \begin{scope}[xshift=6.4cm]
+    \node[v] (a) at (90:1.3) {$a$}; \node[w] (e) at (150:1.3) {$e$}; \node[v] (b) at (210:1.3) {$b$};
+    \node[w] (f) at (270:1.3) {$f$}; \node[v] (c) at (330:1.3) {$c$}; \node[w] (d) at (30:1.3) {$d$};
+    \draw[very thick] (a) -- (e) -- (b) -- (f) -- (c) -- (d) -- (a);
+    \node at (0,-2) {$G_{ae}G_{eb}\,G_{bf}G_{fc}\,G_{cd}G_{da}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Why closed tours appear, for six qubits. Left: the surviving term is a cycle of pair
+correlations through three of them. Right: each correlation $P_{ab}$ is a sum over the qubits that
+are traced out, and each difference picks one of the other three qubits from it. The result is the
+product of couplings along a tour of all six.}\label{fig:tour}
+\end{figure}}
+
+\newcommand{\figexponents}{%
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=7cm,y=1.5cm,font=\small]
+  \draw[->] (0,-1.6) -- (0,2.3) node[above] {exponent of $n$};
+  \draw[->] (0,0) -- (1.6,0) node[right] {$\tau$};
+  \foreach \x/\t in {0.5/{\frac12},1/1,1.5/{\frac32}} {\draw (\x,0.06) -- (\x,-0.06) node[below] {$\t$};}
+  \foreach \y in {-1,1,2} {\draw (0.012,\y) -- (-0.012,\y) node[left] {$\y$};}
+  \draw[very thick] (0,0) -- (1.45,0) node[pos=0.93,above] {$v=1$};
+  \draw[thick] (0,1) -- (1.45,-0.45) node[right] {$v=2$};
+  \draw[very thick] (0,2) -- (1.45,-0.9) node[right] {$v=3$};
+  \draw[thick,dashed] (0,2) -- (1.15,-1.45) node[right] {$v=4$};
+  \draw[thick,dotted] (0,2) -- (0.87,-1.48) node[left] {$v=5$};
+  \draw[dashed,black!50] (1,-1.5) -- (1,0.5);
+\end{tikzpicture}
+\caption{Six qubits: the size of the contribution of the sets $V$ with $v=|V|$ elements to $J_T$,
+divided by $\alpha^2\lambda^{10}$, the size of the product part ($v=1$). The lines are
+$(v-1)(1-\tau)$ for $v\le3$ and the bounds $2-(v-1)\tau$ for $v\ge4$, logarithms ignored. Below
+$\tau=1$ the sets of three qubits are on top, above it the product part.}\label{fig:exponents}
+\end{figure}}

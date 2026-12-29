@@ -1,0 +1,1311 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fig}[3]{\begin{figure}[ht]\centering
+  \includegraphics[width=#1\linewidth]{figures/#2.png}
+  \caption{#3}\label{fig:#2}\end{figure}}
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[A threshold for holographic entanglement]{A sharp threshold for holographic entanglement after a random Ising quench}
+\hypersetup{pdftitle={A sharp threshold for holographic entanglement after a random Ising quench},pdfauthor={Yitzchak Shmalo}}
+\author[]{Yitzchak Shmalo}
+\thanks{Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}. Work done while in research partnership with Axia (BRAG Research Partnership). Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}
+\date{29 December 2026}
+\subjclass[2020]{81P45, 81P42, 81T35}
+\keywords{holographic entropy cone, monogamy of mutual information, quantum quench, commuting Hamiltonians}
+
+\usepackage{tikz}
+\input{diagrams}
+\usepackage{placeins}
+\usepackage{booktabs,longtable}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+The entanglement entropies of states with a classical gravity dual satisfy linear inequalities
+that general quantum states violate. We find when a simple dynamics starts to satisfy them.
+Start $n$ qubits in $|{+}\rangle^{\otimes n}$, couple every pair by an Ising term with an
+independent Gaussian coupling of strength $g/\sqrt n$, and write the time as
+$4g^2t^2=\tau\log n$. For any fixed number of regions of fixed size, if $\tau>1/2$ their
+entropies are with high probability the minimal cuts of a weighted graph, so they obey every
+holographic entropy inequality. If $\tau<1/2$, monogamy of mutual information fails for three
+given regions with probability tending to one half. We also find every signed information of
+single qubits to leading order at all times, as a sum over closed walks through them that is also
+the derivative of one sum over the roots of $A_{x-1}$, with non-negative coefficients in
+$x-1$ for series-parallel multigraphs. For four or
+more qubits its sign settles at $\tau=1$. For $\tau>1$ the graph exists for up to order $\log n$
+disjoint regions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+For a state with a classical holographic dual the entropy of a boundary region is the area of a
+minimal surface \cite{RT}. Entropies computed by minimal surfaces, or by minimal cuts in a
+weighted graph, obey inequalities beyond those of quantum mechanics. The first is the monogamy of
+mutual information \cite{HHM}: for disjoint regions $A,B,C$ the tripartite information
+\[
+I_3=S_A+S_B+S_C-S_{AB}-S_{AC}-S_{BC}+S_{ABC}
+\]
+is never positive. For any fixed number of regions the set of vectors of entropies that graphs
+can produce is a polyhedral cone, the holographic entropy cone \cite{BNOSSW}. Which states of many-body systems obey these inequalities is open, and it is not clear in
+advance that anything far from gravity should. Monogamy was proved for holographic states
+in \cite{HHM}, and for their time-dependent versions by maximin methods \cite{Wall}. Random tensor networks of
+large bond dimension have entropies given by minimal cuts \cite{HNQTWY}, so they lie in the cone
+by construction. In holography, after a collapse to a black brane, a membrane description of entanglement growth
+places the entropies of large regions at late times in the cone \cite{BM}. The review \cite{GH} asks whether
+the inequalities hold for a larger class of states with many degrees of freedom, and for states
+that change in time. None of these arguments applies to a given microscopic Hamiltonian at a
+given time: the first two start from a minimisation formula, and the membrane description is an
+effective theory.
+
+The states reached by an Ising interaction from a product state are the weighted graph states of
+\cite{DHHLB}. For graph states, where every weight is $0$ or $\pi$, the failure of monogamy has been
+studied as a question about forbidden subgraphs \cite{FKMP}.
+
+We prove that the quench of an all-to-all Ising model with random couplings does enter the cone,
+on small regions, and for regions of a fixed size we find the time at which it does. The evolution is a
+product of commuting two-qubit gates, so it is far from a generic chaotic evolution. Still, small
+regions end up inside the cone, at every order: \cref{thm:main} covers every inequality for every
+number of regions up to a multiple of $\log n$, including all the inequalities that have not been
+found yet.
+
+For regions of a fixed size the time at which this happens can be located exactly
+(\cref{thm:threshold}): it is $\tau=\frac12$, half of the value $\tau=1$ at which a single qubit's polarisation drops to
+$n^{-1/2}$. Below it the sign of $-I_3$ is decided by the correlations that the three regions acquire
+through the other qubits, which has no preferred sign. Above it the direct couplings among the three
+win, and those contribute with the sign a graph requires. \Cref{fig:mechanisms} shows the two.
+
+\figmechanisms
+
+The quantities whose signs holography leaves free can be followed as well (\cref{thm:four}). For an
+even number of single qubits, at least four, the leading term of the information quantity is, for
+every $\tau$ between $0$ and $1$, twice the sum over all closed tours through those qubits of the
+product of the couplings met on the way. For an odd number, at least five, it is a sum over tours shaped like a figure-eight when
+$\tau$ is between $\frac12$ and $1$, and below $\frac12$ a sum over paths whose two ends are joined
+through the rest of the system. For $\tau>1$ it is instead the
+positive quantity that the graph of a star gives. So all of them change their behaviour at the same
+time, $\tau=1$. \Cref{fig:times} puts these times side by side.
+
+\figtimes
+
+The proof rests on one comparison. The entropy of a union of regions is a sum over its qubits
+minus a term $D$ that measures the correlations between them. The sum has, for every number of
+regions, the signs that a graph requires. The error $D$ need not, so it has to be small against
+the tripartite information: with probability tending to one,
+\[
+\max D=o\bigl(\lambda^4\ell^3n^{-\tau-(\tau-1)/4}\bigr),\qquad
+-I_3\ge\lambda^4\ell^3n^{-\tau-(\tau-1)/4},
+\]
+the maximum over the unions of regions.
+A criterion of \cref{thm:criterion} then shows that nothing else is needed: the higher
+information quantities may have any sign that the tripartite ones can pay for.
+
+One should not read too much into this. The regions considered here are almost maximally mixed,
+$S_A=|A|\log2-o(1)$, and the graph has large weights that account for the extensive part and small
+ones that account for the correlations. The content of the theorem is that the small
+corrections, which decide every balanced inequality, have the signs and sizes that graphs
+require.
+
+The paper is laid out as follows. \Cref{sec:model} states the results. \Cref{sec:criterion} gives a
+condition on the information quantities under which a graph exists, and \cref{sec:region} computes the
+entropy of a region. \Cref{sec:threshold} locates the thresholds and proves the formula for single
+qubits. The last two sections compare with exact finite computations and list open problems. The
+notation is in \cref{app:notation}. Throughout, $C$ and $c$ are positive constants which may change
+from line to line, and these constants and those implied by $O(\cdot)$ do not depend on $n$.
+
+\section{The model and the result}\label{sec:model}
+\phantomsection\label{nt:G}Let $G_{ij}=G_{ji}$, $i<j$, be independent standard Gaussians and
+\phantomsection\label{nt:H}\[
+H=\frac{g}{\sqrt n}\sum_{i<j}G_{ij}Z_iZ_j .
+\]
+The state at time $t$ is $e^{-itH}|{+}\rangle^{\otimes n}$. \phantomsection\label{nt:lam}Put $\lambda=2gt/\sqrt n$ and write
+the time as
+\phantomsection\label{nt:tau}\[
+\lambda^2=\frac{\tau\log n}{n},\qquad\text{that is}\qquad 4g^2t^2=\tau\log n .
+\]
+All logarithms are natural. At $\tau=1$ a single qubit's expectation $\langle X_i\rangle\approx e^{-\lambda^2n/2}$ is of order
+$n^{-1/2}$. We take $\tau>1$. A \emph{region} is a set of qubits, chosen before the couplings are
+drawn; $S(A)$ is its von Neumann entropy.
+
+\begin{theorem}\label{thm:main}
+\phantomsection\label{nt:N}Fix $\tau>1$. Let $A_1,\dots,A_N$ be disjoint regions of $\ell$ qubits each, where $N$ and $\ell$
+may depend on $n$, with $1\le N\le\frac{\tau-1}4\log n$, $\ell\ge1$ and $N\ell\log^2n=o(n)$. With
+probability tending to one over the couplings, the vector
+$\bigl(S(\bigcup_{i\in X}A_i)\bigr)_{X\subset\{1,\dots,N\}}$ lies in the holographic entropy cone of
+$N$ regions, and every three of the regions satisfy
+\begin{equation}\label{eq:I3}
+-I_3\ge\lambda^4\ell^3n^{-\tau-(\tau-1)/4}.
+\end{equation}
+If moreover $\ell\ge\log^2n$, then $-I_3\ge\bigl(\frac32-o(1)\bigr)\lambda^4\ell^3n^{-\tau}$. The
+graph is the union of stars written out in the proof of \cref{thm:criterion}.
+\end{theorem}
+
+The smallest case shows what is being claimed. For three regions the cone is cut out by
+subadditivity and by $-I_3\ge0$, and the first holds for every quantum state. So for $N=3$ the
+theorem says that monogamy holds, with the size \cref{eq:I3}.
+
+For regions of a fixed size much more is true: the time at which the cone is reached can be located.
+Let $N$ and $\ell$ be fixed. For three of the regions, named $a,b,c$, put
+\phantomsection\label{nt:sq}\[
+s_{id}=\sum_{j\in d}G_{ij}^2,\qquad q_{ik}=\sum_{j\in d}G_{ij}G_{kj},
+\]
+where in $s_{id}$ the qubit $i$ lies outside the region $d$, and in $q_{ik}$ the qubits $i,k$ lie in
+two of the three regions and $d$ is the third. Let
+\[
+E=\sum_{i}s_{id}s_{id'},\qquad V=\sum_{\{i,k\}}q_{ik}^2 ,
+\]
+the first sum over the $3\ell$ qubits of $a,b,c$, with $d,d'$ the two regions not containing $i$, the
+second over the $3\ell^2$ pairs of qubits from two different regions.
+
+\begin{theorem}\label{thm:threshold}
+Fix $N\ge3$ and $\ell\ge1$, let $A_1,\dots,A_N$ be disjoint regions of $\ell$ qubits, and let
+$\lambda^2=\tau\log n/n$.
+\begin{enumerate}
+\item[(a)] If $\tau>\frac12$ is fixed, then with probability tending to one the entropies of the
+$N$ regions lie in the holographic entropy cone.
+\item[(b)] If $0<\tau<\frac12$ is fixed, then for every choice of three of the regions
+$\mathbb P(-I_3<0)\to\frac12$.
+\item[(c)] If $\tau=\frac12+\frac{s}{\log n}$ with $s$ fixed, then
+\[
+\frac{-I_3}{\lambda^4n^{-\tau}}\to\frac E2-e^{-s}\sum_{\{i,k\}}g_{ik}q_{ik}
+\]
+in distribution, \phantomsection\label{nt:gik}where the $g_{ik}$ are standard Gaussians, independent of each other and of the
+couplings among the three regions. Consequently
+$\mathbb P(-I_3<0)\to\E\,\Phi\bigl(-e^{s}E/(2\sqrt V)\bigr)$, with $\Phi$ the standard normal
+distribution function.
+\end{enumerate}
+\end{theorem}
+
+\phantomsection\label{nt:xyz}For single qubits, with $x,y,z$ the three couplings among them, $E=V=x^2y^2+x^2z^2+y^2z^2=e_2$
+and the limit is $e_2/2-e^{-s}(g_1yz+g_2xz+g_3xy)$. The limit probability in (c) goes to $\frac12$
+as $s\to-\infty$ and to $0$ as $s\to\infty$.
+
+Large regions cross earlier. Let $\ell\to\infty$ in the limit law, after $n\to\infty$. Then
+$E/\ell^3\to3$ and $V/\ell^3\to3$ in probability, so at $s=-\frac32\log\ell+u$ with $u$ fixed the limit
+probability in (c) tends to $\Phi\bigl(-\frac{\sqrt3}2e^{u}\bigr)$.
+
+\begin{remark}
+The Gaussian law is not essential here. \Cref{thm:threshold} holds for independent couplings with any
+common law of mean zero and variance one that has sub-Gaussian tails and no atoms, with $E$ and $V$
+computed from those couplings. The proof takes from the law only the bounds (E1) to (E3), with other
+constants, the fact that no coupling among the chosen qubits is close to zero, and the central limit
+theorem for the $g_{ik}$. Couplings equal to $\pm1$ are different when $\ell$ is even: every $q_{ik}$
+can then vanish, and a term of higher order decides the sign of $-I_3$ below $\tau=\frac12$.
+\end{remark}
+
+The higher quantities can all be computed, at every time. For a set $T$ of $q$ single qubits put
+\[
+J_T=(-1)^{q}I_{q},\qquad I_{q}=\sum_{X\subset T,\,X\ne\emptyset}(-1)^{|X|+1}S(X).
+\]
+The graph of a star on all of $T$ has $J_T\ge0$, while holography does not fix the signs of $I_4$
+and $I_5$ \cite{HHM}. The answer is a sum over closed structures in $T$, as follows. \phantomsection\label{nt:hubs}Choose a set
+$V\subset T$ of $v$ \emph{hubs} and a connected multigraph $M$ on $V$, without loops, in which every
+degree is even; for $v=1$ it is a single point. Put the edges of $M$ on different qubits of
+$T\setminus V$, the edge $ab$ on the qubit $c$ standing for the product $G_{ac}G_{bc}$. Every qubit
+$c$ of $T\setminus V$ that receives no edge stands for $\sum_{a\in V}G_{ac}^2$. \phantomsection\label{nt:wM}The weight $w(M)$ is
+defined by colouring the edges of $M$ with $x$ colours so that each vertex sees exactly two of them.
+Give a vertex that sees them on $i$ and $j$ of its edges the sign $(-1)^{\lceil i/2\rceil+\lceil
+j/2\rceil}$, and let $\chi_M(x)$ be the number of such colourings counted with the product of the
+signs. Then
+\[
+w(M)=\frac{(-1)^{|E(M)|}\,\chi_M'(1)}{\prod\mu!},
+\]
+the product over the multiplicities $\mu$ of the edges, and $w=\frac12$ for the single point. \phantomsection\label{nt:Zv}Let
+$Z_v(T)$ be the sum, over $V$, $M$ and the placements of the edges, of $w(M)$ times the product of
+the factors just named. For a double edge $\chi_M=x(x-1)$ and $w=\frac12$, and for a longer cycle
+$\chi_M$ is its chromatic polynomial as a line graph and $w=1$. \Cref{thm:roots} writes $Z_v$ without
+multigraphs or colourings. Finally let
+\phantomsection\label{nt:gab}\[
+g_{ab}=n^{-1/2}\sum_{j\notin T}G_{aj}G_{bj},\qquad K_T=\sum_{\{a,b\}\subset T}g_{ab}\,\Pi_{ab},
+\]
+where $\Pi_{ab}$ is the sum over the Hamiltonian paths of $T$ from $a$ to $b$ of the products of the
+couplings along them. The $g_{ab}$ become independent standard Gaussians, independent of the
+couplings in $T$.
+
+\begin{theorem}\label{thm:four}
+Let $T$ be a set of $q\ge3$ qubits, fixed as $n$ grows, let $\lambda^2=\tau\log n/n$ with $\tau>0$ in a
+compact set, and put $\alpha^2=n^{-\tau}$. Then
+\[
+J_T=\sum_{1\le v\le q/2}\alpha^{2v}\lambda^{2(q-v)}\,Z_v(T)\;-\;[q\ \text{odd}]\,
+\alpha^{q+1}\lambda^{q+1}\sqrt n\,K_T\;+\;o(M_n)
+\]
+in probability, where $M_n$ is the largest of the factors $\alpha^{2v}\lambda^{2(q-v)}$ and, for $q$
+odd, $\alpha^{q+1}\lambda^{q+1}\sqrt n$.
+\end{theorem}
+
+Three of the $Z_v$ have simple forms. With
+\phantomsection\label{nt:eT}\[
+e_T=\sum_{a\in T}\prod_{b\in T\setminus a}G_{ab}^2,\qquad
+H_T=\sum_{C}\prod_{ab\in C}G_{ab},
+\]
+the second sum over the Hamiltonian cycles of the complete graph on $T$, one has $Z_1=e_T/2$, and
+$Z_{q/2}=2H_T$ for even $q\ge4$. For odd $q\ge5$ call \emph{figure-eight} the union of two cycles of
+even length that share one qubit and together visit all of $T$, a cycle of length two being an edge
+used twice. \phantomsection\label{nt:RT}Then $Z_{(q-1)/2}=R_T$, where $R_T=\sum_Fw_F\prod_{ab\in F}G_{ab}$ is the sum over the
+figure-eights, with $w_F=1$ if one of the two cycles has length two and $w_F=2$ if both are longer.
+For $q=3$ put $R_T=Z_1$.
+
+\begin{corollary}\label{cor:times}
+Let $T$ and $\tau$ be as in \cref{thm:four}.
+\begin{enumerate}
+\item[(a)] If $\tau>1$, then $J_T/(\alpha^2\lambda^{2q-2})\to e_T/2$ in probability. Hence $J_T>0$
+with high probability.
+\item[(b)] If $q\ge4$ is even and $\tau<1$, then $J_T/(\alpha\lambda)^{q}\to2H_T$ in probability.
+Hence $\mathbb P(J_T<0)\to\mathbb P(H_T<0)$.
+\item[(c)] If $q=2m+1\ge5$ and $\frac12<\tau<1$, then $J_T/(\alpha^{2m}\lambda^{2m+2})\to R_T$ in
+probability, so $\mathbb P(J_T<0)\to\mathbb P(R_T<0)$.
+\item[(d)] If $q=2m+1$ and $\tau<\frac12$, then $J_T/(\alpha^{2m+2}\lambda^{2m+2}\sqrt n)\to-K_T$
+in distribution, so $\mathbb P(J_T<0)\to\frac12$. If $\tau=\frac12+s/\log n$, then
+$J_T/(\alpha^{2m}\lambda^{2m+2})\to R_T-e^{-s}K_T$ in distribution.
+\item[(e)] Around $\tau=1$, if $\lambda/\alpha$ tends to a number $\gamma$ and $m=\lfloor q/2\rfloor$, then
+$J_T$ divided by $\alpha^{2m}\lambda^{2q-2m}$ tends to $\sum_{v\le m}\gamma^{2(m-v)}Z_v(T)$.
+\end{enumerate}
+\end{corollary}
+
+So every information quantity of four or more qubits changes its behaviour at $\tau=1$. Above it the
+sign is the one a graph gives. Below it the quantity is, to leading order, a sum over closed walks of
+the products of the couplings met on the way: all the ways of going round the qubits when their
+number is even, and all the figure-eights when it is odd. An odd number has a second time,
+$\tau=\frac12$, below which the largest terms are paths closed by a correlation through the rest of
+the system. For three qubits \cref{cor:times}(d) is \cref{thm:threshold}(c). The number $\mathbb P(H_T<0)$ is about
+$0.542$ for four qubits and about $0.506$ for six (two million samples). It need not be one half,
+since a change of sign of all the couplings leaves these walks alone. For five qubits the
+figure-eights are a cycle of length four with a doubled edge to the fifth qubit $e$,
+\[
+R_T=\sum_{C}\ \prod_{ab\in C}G_{ab}\sum_{c\in C}G_{ec}^2,
+\]
+the first sum over the fifteen cycles of length four, and $\mathbb P(R_T<0)$ is about $0.574$. For
+seven qubits the figure-eights made of two cycles of length four appear as well, and
+$\mathbb P(R_T<0)$ is about $0.505$ (one million samples). Between $\tau=\frac12$ and $\tau=1$ the
+entropies of four or five qubits are therefore already those of a graph although the signs of $I_4$
+and $I_5$ are still random: the negative values of $J_T$ are paid for by the much larger tripartite
+quantities, as \cref{thm:criterion} allows.
+
+\section{A criterion with its graph}\label{sec:criterion}
+\phantomsection\label{nt:SX}Number the regions $1,\dots,N$, write $S_X$ for the entropy of the union of the regions in $X$,
+\phantomsection\label{nt:JT}and define numbers $J_T$, $|T|\ge2$, by
+\begin{equation}\label{eq:J}
+S_X=\sum_{i\in X}S_i-\sum_{T\subset X,\,|T|\ge2}J_T .
+\end{equation}
+They exist and are unique by M\"obius inversion. For two regions $J_{ij}$ is the mutual
+information, and for three $J_{ijk}=-I_3$.
+
+\phantomsection\label{nt:Lam}For a set $K$ of regions and $w\ge0$ let $\Lambda(K,w)$ be the star with a central vertex, an edge
+of weight $1$ to each region of $K$, and an edge of weight $w$ to the purifier. The minimal cut
+separating the regions in $X$ from the other regions and the purifier has weight
+$\min(k,|K|-k+w)$, where $k=|X\cap K|$.
+
+\begin{lemma}\label{lem:stars}
+In each of the following graphs every region of $K$ has entropy $1$ and the others $0$. In
+$\Lambda(K,|K|-1)$, $|K|\ge2$, we have $J_K=1$, and all other $J_T$ vanish. In
+$\Lambda(K,|K|-3)$, $|K|\ge4$, we have $J_K=-(|K|-3)$ and $J_{K\setminus i}=1$ for $i\in K$, and
+all other $J_T$ vanish.
+\end{lemma}
+
+\begin{proof}
+Let $n_K=|K|$ and $k=|X\cap K|$. In the first graph $S_X=\min(k,2n_K-1-k)=k-[k=n_K]$, which is
+\cref{eq:J} with $J_K=1$. In the second $S_X=\min(k,2n_K-3-k)=k-[k=n_K-1]-3[k=n_K]$. On the
+other hand
+$\sum_{i\in K}[K\setminus i\subset X]=[k=n_K-1]+n_K[k=n_K]$, so
+$\sum_{i}[K\setminus i\subset X]-(n_K-3)[K\subset X]=[k=n_K-1]+3[k=n_K]$.
+\end{proof}
+
+The stars $\Lambda(K,|K|-1)$ appear in \cite{HHJ}. Already they show that every vector with all
+$J_T\ge0$ and large enough $S_i$ is holographic. The second family trades a negative $J$ on $k$
+regions for positive ones on $k-1$, and this can be repeated down to three regions. \phantomsection\label{nt:Jm}Write
+$J^-=\max(0,-J)$.
+
+\fig{0.95}{f01_stars}{The building blocks of the graph. Each star joins some regions (circles)
+to the purifier $O$ (square) through one central vertex. With purifier weight $k-1$ a star on $k$
+regions carries $J=1$ on all $k$ together. With weight $k-3$ it carries $J=-(k-3)$ on all $k$ and
+$J=1$ on each set of $k-1$.}
+
+\begin{theorem}\label{thm:criterion}
+Suppose that $J_{ij}\ge0$ for all pairs, that every set $R$ of three regions has
+\begin{equation}\label{eq:pay}
+J_R\ge\sum_{U\supsetneq R}J_U^- ,
+\end{equation}
+and that $S_i\ge\sum_{U\ni i,\,|U|\ge2}|U|^2|J_U|$ for every region $i$. Then $(S_X)$ is in the
+holographic entropy cone.
+\end{theorem}
+
+\begin{proof}
+Define $\beta_T$ for $|T|\ge4$, starting with the largest sets, by
+$(|T|-3)\beta_T=\max\bigl(0,\sum_{j\notin T}\beta_{T\cup j}-J_T\bigr)$, put $\beta_T=0$ for
+$|T|\le3$, and let
+\[
+\alpha_T=J_T+(|T|-3)\beta_T-\sum_{j\notin T}\beta_{T\cup j}\quad(|T|\ge2),\qquad
+e_i=S_i-\sum_{T\ni i,\,|T|\ge2}(\alpha_T+\beta_T).
+\]
+Take the graphs $\Lambda(T,|T|-1)$ with all weights multiplied by $\alpha_T$, the graphs
+$\Lambda(T,|T|-3)$ multiplied by $\beta_T$, and an edge of weight $e_i$ from region $i$ to the
+purifier. The stars have separate central vertices, so minimal cuts add. By \cref{lem:stars} the
+value of $J_T$ on the union is $\alpha_T-(|T|-3)\beta_T+\sum_{j\notin T}\beta_{T\cup j}=J_T$, and
+the entropy of region $i$ is $S_i$. By \cref{eq:J} the union therefore has the entropies $S_X$.
+
+It remains to see that the weights are non-negative. Let $k=|T|$ and $m=|U|$. By induction from
+the largest sets,
+\begin{equation}\label{eq:beta}
+\beta_T\le\sum_{U\supset T}\frac{(m-k)!\,(k-4)!}{(m-3)!}J_U^-\qquad(k\ge4).
+\end{equation}
+Indeed $\beta_T\le\bigl(J_T^-+\sum_j\beta_{T\cup j}\bigr)/(k-3)$, the first term is the term $U=T$,
+and each $U\supsetneq T$ arises from $m-k$ sets $T\cup j$. By the choice of $\beta_T$,
+$\alpha_T\ge0$ for $|T|\ge4$. For two regions $\alpha_{ij}=J_{ij}\ge0$. For three regions $R$,
+\cref{eq:beta} gives $\beta_{R\cup j}\le\sum_{U\supset R\cup j}J_U^-/(m-3)$, and $U$ contains
+$m-3$ sets $R\cup j$, so $\alpha_R\ge J_R-\sum_{U\supsetneq R}J_U^-\ge0$ by \cref{eq:pay}.
+Finally $\alpha_T+\beta_T\le\max(J_T,0)+\beta_T$ for all $T$: if $\beta_T>0$ then $\alpha_T=0$.
+A set $U\ni i$ contains $\binom{m-1}{k-1}$ sets $T\ni i$ of size $k$, so by \cref{eq:beta}
+\[
+\sum_{T\ni i}\beta_T\le\sum_{U\ni i}J_U^-\sum_{k=4}^m\frac{(m-1)(m-2)}{(k-1)(k-2)(k-3)}
+\le\sum_{U\ni i}\frac{(m-1)(m-2)}4J_U^- .
+\]
+Hence $\sum_{T\ni i}(\alpha_T+\beta_T)\le\sum_{U\ni i}|U|^2|J_U|\le S_i$, that is, $e_i\ge0$.
+\end{proof}
+
+\Cref{fig:f25_graph} shows the construction for one exact state of $14$ qubits and four regions of one
+qubit each. The condition on the $S_i$ does not hold at this size, but all the weights $\alpha_T$,
+$\beta_T$ and $e_i$ still come out non-negative, so the graph exists, and its minimal cuts give the
+entropies of the state to rounding error.
+
+\fig{0.62}{f25_graph}{The graph of one state: $n=14$, $\tau=2$, regions $A,B,C,D$ of one qubit.
+Each black dot is the central vertex of a star on two, three or four regions; line width grows with
+the weight. The edges to the purifier are not drawn.}
+
+\section{The entropy of a region}\label{sec:region}
+\phantomsection\label{nt:A}Let $A$ be a union of some of the regions and $m=|A|$. The couplings inside $A$ act on the reduced
+state by a unitary on $A$ and do not change its entropy, so we remove them. With
+\phantomsection\label{nt:hi}$h_i=\sum_{j\notin A}G_{ij}y_j$ and $y$ uniform on $\{\pm1\}^{n-m}$, what remains is
+\phantomsection\label{nt:rho}\[
+\sigma_A=\E_y\bigotimes_{i\in A}\rho(h_i),\qquad
+\rho(h)=\tfrac12\bigl(I+\cos(\lambda h)\,X+\sin(\lambda h)\,Y\bigr),
+\]
+with a fixed sign convention for $Y$. The marginal of $\sigma_A$ on qubit $i$ is
+\phantomsection\label{nt:ai}$\tau_i=\frac12(I+a_iX)$ with
+\[
+a_i=a_i^A=\E_y\cos(\lambda h_i)=\prod_{j\notin A}\cos(\lambda G_{ij}).
+\]
+\phantomsection\label{nt:DA}Let $h(a)$ be the entropy of $\frac12(I+aX)$ and $D_A$ the relative entropy of $\sigma_A$ with
+respect to $\bigotimes\tau_i$. Then
+\begin{equation}\label{eq:split}
+S(A)=\sum_{i\in A}h(a_i^A)-D_A,\qquad D_A\ge0 .
+\end{equation}
+
+\subsection{Typical couplings}
+From now on $A$ runs over the unions of the given regions, at most $2^N\le n^\tau$ sets, and
+$m\le N\ell=o(n/\log^2n)$. The following hold with probability tending to one.
+\begin{enumerate}
+\item[(E1)] $|G_{ij}|\le3\sqrt{\log n}$ for all $i,j$.
+\item[(E2)] $\sum_jG_{ij}^2=n(1+O(\sqrt{\log n/n}))$ for all $i$;
+$\sum_{j\in A_k}G_{ij}^2\ge\ell\,n^{-(\tau-1)/8}$ for all $k$ and all qubits $i$ of the other
+regions; and if $\ell\ge\log^2n$ the last sum is $\ell(1+o(1))$.
+\item[(E3)] $\big|\sum_{j\notin A}G_{ij}G_{i'j}\big|\le C\sqrt{n\log n}$ and
+$\sum_jG_{ij}^2G_{i'j}^2\le Cn$ for all $i\ne i'$ and all $A$.
+\item[(E4)] For all $A$, the smallest singular value of the matrix $(G_{ij})_{i\in A,\,j\notin A}$
+is $\sqrt n\,(1-o(1))$.
+\item[(E5)] For all sets $R$ of size $r$ and $P$ of size $p$, disjoint, with $R$ inside the union
+of all regions, the largest singular value $s$ of $(G_{ij})_{i\in R,\,j\in P}$ has
+$s^2\le C(r+p)\log n$.
+\end{enumerate}
+Each follows from Gaussian tail bounds and a union bound. For the second statement of (E2),
+$\mathbb P(\chi^2_\ell\le\ell x)\le(ex)^{\ell/2}$, so with $x=n^{-(\tau-1)/8}$ the probability that
+it fails is at most $N^2\ell\,(ex)^{\ell/2}\to0$, for every $\ell\ge1$. For (E4) and (E5) we use
+the bounds of Davidson and Szarek \cite{DS}: the smallest singular value of an $r\times p$ Gaussian
+matrix is at least $\sqrt p-\sqrt r-u$, and the largest at most $\sqrt p+\sqrt r+u$, each except
+with probability $e^{-u^2/2}$. Here $C$ depends only on $\tau$.
+We assume (E1) to (E5).
+
+\subsection{The product part}
+\begin{proposition}\label{prop:product}
+\phantomsection\label{nt:PX}Let $P_X=\sum_{i\in A_X}h(a_i^{A_X})$, where $A_X=\bigcup_{k\in X}A_k$, and let $J'_T$ be the
+numbers of \cref{eq:J} for the vector $(P_X)$, and put $\beta=\lambda^2\ell$. Then $J'_T\ge0$ for
+all $|T|\ge2$ and $\sum_{|T|\ge2}J'_T\le2N\ell n^{-\tau}$. For $|R|=3$,
+$J'_R\ge(\frac32-o(1))\,\ell\,n^{-\tau-(\tau-1)/4}\beta^2$, and if $\ell\ge\log^2n$ then
+$J'_R\ge(\frac32-o(1))\,\ell\,n^{-\tau}\beta^2$.
+\end{proposition}
+
+\begin{proof}
+We have $h(a)=\log2-\sum_{k\ge1}\frac{a^{2k}}{2k(2k-1)}$. For a qubit $i$ in region $b\in X$,
+\[
+\bigl(a_i^{A_X}\bigr)^2=c_i\prod_{d\in X}(1+w_{id}),\qquad
+c_i=\prod_{j\ne i}\cos^2(\lambda G_{ij}),\qquad
+1+w_{id}=\prod_{j\in A_d\setminus i}\cos^{-2}(\lambda G_{ij}),
+\]
+and $w_{id}\ge0$. Raise this to the power $k$ and expand the product over $d\ne b$ of
+$1+\bigl((1+w_{id})^k-1\bigr)$. The result is a sum over sets $T$ with $b\in T\subset X$. Collecting
+terms gives \cref{eq:J} with
+\[
+J'_T=\sum_{b\in T}\sum_{i\in A_b}\sum_{k\ge1}\frac{c_i^k(1+w_{ib})^k}{2k(2k-1)}
+\prod_{d\in T\setminus b}\bigl((1+w_{id})^k-1\bigr)\ge0 .
+\]
+By (E1), $w_{id}\to0$ uniformly, since $\lambda^2\ell\log n=o(1)$, and by (E1) and (E2)
+$c_i=n^{-\tau}(1+o(1))$. Also $w_{id}\ge\lambda^2\sum_{j\in A_d\setminus i}G_{ij}^2$, which by
+(E2) is at least $\beta n^{-(\tau-1)/8}$ for $d$ not the region of $i$, and $\beta(1+o(1))$ if
+$\ell\ge\log^2n$. Keeping only $k=1$ for $|T|=3$ gives the two bounds on $J'_R$. For the sum,
+all $J'_T$ are non-negative, so by \cref{eq:J} with $X$ the set of all regions
+\[
+\sum_{|T|\ge2}J'_T=\sum_bP_b-P_{[N]}
+\le\sum_{i\in A_{[N]}}\bigl(\log2-h(a_i^{A_{[N]}})\bigr)\le\sum_i\bigl(a_i^{A_{[N]}}\bigr)^2 .
+\]
+Each square is $c_i\prod(1+w_{id})=n^{-\tau}(1+o(1))$, since $\lambda^2N\ell=o(1/\log n)$.
+\end{proof}
+
+\subsection{The correction}
+\begin{proposition}\label{prop:corr}
+There are $\delta_n\to0$ and $C$ such that for every $A$,
+\[
+D_A\le C\,m^2n^{-2\tau}\,\frac{\log^3n}{n}+\bigl(10\,m\,n^{-\tau(1-\delta_n)}\bigr)^3 .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\tau=\bigotimes\tau_i$. The relative entropy is at most the Petz--R\'enyi divergence of
+order two,
+\[
+D_A\le\log\Tr\bigl(\sigma_A^2\tau^{-1}\bigr).
+\]
+For one qubit, insert $\rho(h)=\frac12(1+\cos\lambda h\,X+\sin\lambda h\,Y)$ and
+$\tau_i^{-1}=2(1-a_iX)/(1-a_i^2)$ and use that the Pauli matrices are traceless. This gives
+\[
+\Tr\bigl(\rho(h)\rho(h')\tau_i^{-1}\bigr)=1+u_i(h)\cdot u_i(h'),\qquad
+u_i(h)=\frac{(\cos\lambda h-a_i,\ \sin\lambda h)}{\sqrt{1-a_i^2}} .
+\]
+Let $y'$ be an independent copy of $y$, expand the product over $i$, and use independence:
+\[
+\Tr\bigl(\sigma_A^2\tau^{-1}\bigr)=\E_{y,y'}\prod_{i\in A}\bigl(1+u_i\cdot u_i'\bigr)
+=\sum_{V\subset A}\Big\|\E_y\bigotimes_{i\in V}u_i(h_i)\Big\|^2 .
+\]
+The empty set gives $1$. Single qubits give nothing, because $\E_yu_i=0$. Hence $D_A$ is at most
+the sum over the sets $V$ with at least two qubits.
+
+\emph{Pairs.} The symmetry $y\to-y$ removes the mixed components. Put
+$p_j=\tan(\lambda G_{ij})\tan(\lambda G_{i'j})$. The addition formulas give
+\begin{gather*}
+\E\cos\lambda h_i\cos\lambda h_{i'}=a_ia_{i'}\,\frac{\prod(1+p_j)+\prod(1-p_j)}2,\\
+\E\sin\lambda h_i\sin\lambda h_{i'}=a_ia_{i'}\,\frac{\prod(1+p_j)-\prod(1-p_j)}2,
+\end{gather*}
+where both products run over $j\notin A$. By (E1) the $p_j$ tend to zero uniformly. By (E3),
+\[
+\Big|\sum_jp_j\Big|\le C\,\frac{\log^{3/2}n}{\sqrt n},\qquad\sum_jp_j^2\le C\,\frac{\log^2n}n.
+\]
+So the two components are $O(a_ia_{i'}\log^3n/n)$ and $O(a_ia_{i'}\log^{3/2}n/\sqrt n)$.
+Since $a_i^2=n^{-\tau}(1+o(1))$,
+each pair contributes $O(n^{-2\tau}\log^3n/n)$.
+
+\emph{Three or more.} Let $R\subset V$ with $|R|=r$ and $\varepsilon\in\{\pm1\}^R$. Then
+\[
+\Big|\E_y\exp\Big(i\lambda\sum_{k\in R}\varepsilon_kh_k\Big)\Big|=\prod_{j\notin A}|\cos x_j|,
+\qquad x_j=\lambda\sum_{k\in R}\varepsilon_kG_{kj}.
+\]
+By (E4), $\sum_jx_j^2\ge\lambda^2rn(1-o(1))$. Let $P=\{j:|x_j|>1\}$ and $p=|P|$. By (E5),
+$p\le\sum_{P}x_j^2\le C\lambda^2r(r+p)\log n$. Here $\lambda^2r\log n\to0$, so
+$p\le C'\lambda^2r^2\log n$, and then $\sum_Px_j^2=O(\lambda^2r^2\log n)=o(\lambda^2rn)$. Outside
+$P$ we have $|\cos x_j|\le e^{-x_j^2/2}$. Therefore the product is at most
+$n^{-\tau r(1-\delta_n)/2}$ with $\delta_n\to0$, uniformly in $R$ and $\varepsilon$. A component
+of $\E\bigotimes_Vu_i$ is the expectation of a product of factors $\cos\lambda h_i-a_i$ or
+$\sin\lambda h_i$, up to $\prod(1-a_i^2)^{-1/2}$. Expanding the factors $\cos\lambda h_i-a_i$ and
+writing cosines and sines through exponentials bounds it by
+$2^{|V|}n^{-\tau|V|(1-\delta_n)/2}(1+o(1))^{|V|}$. There are $2^{|V|}$ components, so
+$\|\E\bigotimes_Vu_i\|^2\le\bigl(9\,n^{-\tau(1-\delta_n)}\bigr)^{|V|}$ for large $n$. Summing
+$\binom{m}{v}$ times this over $v\ge3$ gives at most the cube in the statement, because
+$mn^{-\tau(1-\delta_n)}\to0$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{the first theorem}}
+\Cref{fig:proofmap} shows how the two propositions meet.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\footnotesize, >=latex,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt}]
+\node[box] (split) at (0,0) {$S_X=P_X-D_{A_X}$\\ qubit entropies minus a correction};
+\node[box] (prod) at (-3.5,-1.7) {\cref{prop:product}\\ all $J'_T\ge0$, and $J'_R$\\ is bounded below};
+\node[box] (corr) at (3.5,-1.7) {\cref{prop:corr}\\ $D_A$ is small\\ (R\'enyi entropy of order two)};
+\node[box] (crit) at (0,-3.4) {$J_R\ge J'_R-8D_*\ge\sum_{U\supsetneq R}J_U^-$\\ and each $S_b$ is large};
+\node[box] (graph) at (0,-4.9) {\cref{thm:criterion}: a graph made of stars};
+\draw[->] (split) -- (prod);
+\draw[->] (split) -- (corr);
+\draw[->] (prod) -- (crit);
+\draw[->] (corr) -- (crit);
+\draw[->] (crit) -- (graph);
+\end{tikzpicture}
+\caption{The proof of \cref{thm:main}. The entropies split into a part that comes from single
+qubits, whose numbers $J'_T$ are non-negative, and a correction that is small compared with the
+smallest $J'_R$ of three regions. This is what the criterion of \cref{sec:criterion} asks for.}
+\label{fig:proofmap}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:main}]
+\phantomsection\label{nt:Dstar}Let $D_*$ be the largest $D_{A_X}$. By \cref{eq:split}, $S_X=P_X-D_{A_X}$, so
+$J_T=J'_T+J''_T$ with $|J''_T|\le2^{|T|}D_*$. Put $Q=\ell n^{-\tau-(\tau-1)/4}\beta^2$. First,
+$4^ND_*=o(Q)$: by \cref{prop:corr} with $m\le N\ell$, and $\beta=\tau\ell\log n/n$, the two terms
+give ratios of order
+\[
+\frac{4^NN^2\,n^{-3(\tau-1)/4}\log n}{\ell}\qquad\text{and}\qquad
+4^NN^3\,n^{-7(\tau-1)/4+3\tau\delta_n},
+\]
+and both tend to zero since $4^N\le n^{0.35(\tau-1)}$.
+
+Now check \cref{thm:criterion}. The $J_{ij}$ are mutual informations, hence non-negative. For
+$|R|=3$, $J_R\ge J'_R-8D_*$, which with \cref{prop:product} gives the lower bounds on
+$-I_3$. For
+$U\supsetneq R$ we have $J_U^-\le|J''_U|$ because $J'_U\ge0$, so
+$\sum_{U\supsetneq R}J_U^-\le\sum_U2^{|U|}D_*\le 8\cdot3^{N-3}D_*$, and \cref{eq:pay} holds for
+large $n$. Finally, for a region $b$,
+\[
+\sum_{U\ni b,\,|U|\ge2}|U|^2|J_U|\le N^2\sum_{|U|\ge2}J'_U+N^2\,3^ND_*
+\le2N^3\ell n^{-\tau}+o(\ell)=o(\ell),
+\]
+while $S_b\ge\ell\log2\,(1-o(1))$.
+\end{proof}
+
+\section{The threshold}\label{sec:threshold}
+This section proves \cref{thm:threshold}. The numbers $N$ and $\ell$ are fixed, $\tau$ is fixed or
+$\tau\to\frac12$, \phantomsection\label{nt:alpha}and $\alpha=n^{-\tau/2}$ is the size of a polarisation. The couplings are typical in
+the sense that (E1), (E2) for sums over all other qubits, and (E3) hold, and $|G_{ik}|\ge1/\log n$
+for all $i\ne k$ in the union of the regions. \phantomsection\label{nt:eta}Write $\eta=\log^2n/\sqrt n$. For a union $A$ of regions
+and a qubit $i\in A$ we have $a_i^A=\alpha(1+o(1))$. The sum $S(A)=\sum h(a_i^A)-D_A$ of
+\cref{eq:split} gives $J_T=J'_T+J''_T$, where $J'_T\ge0$ comes from the product part and
+$J''_T=\sum_{X\subset T}(-1)^{|T-X|}D_{A_X}$. From the formula for $J'_T$ in the proof of
+\cref{prop:product}, for three regions
+\begin{equation}\label{eq:prod3}
+J'_{abc}=\frac{\alpha^2\lambda^4}2\,E\,(1+o(1)).
+\end{equation}
+
+\subsection{The state as a sum of cumulants}
+To compare the correlations of different sets of qubits we expand the state. With
+\phantomsection\label{nt:vi}$v_i=(\cos\lambda h_i-a_i,\sin\lambda h_i)$ and $\hat\sigma=(X,Y)/2$,
+\[
+\sigma_A=\E_y\bigotimes_{i\in A}\bigl(\tau_i+v_i\cdot\hat\sigma\bigr)
+=\bigotimes\tau_i+\sum_{W\subset A,\,|W|\ge2}\Delta_W,\qquad
+\Delta_W=\E\Big[\bigotimes_{i\in W}v_i\cdot\hat\sigma\Big]\otimes\bigotimes_{i\in A\setminus W}\tau_i .
+\]
+Here $W$ is a set of qubits. \phantomsection\label{nt:Pik}Put $p_j^{ik}=\tan(\lambda G_{ij})\tan(\lambda G_{kj})$ and
+$P_{ik}=\sum_{j\notin A}p^{ik}_j$, so $P_{ik}=O(\eta)$ and $\sum_j(p^{ik}_j)^2=O(\eta^2)$. For
+signs $\varepsilon$ and $W\subset A$,
+\[
+\E\,e^{i\lambda\sum_{W}\varepsilon_ih_i}\Big/\prod_Wa_i=1-\sum_{i<k\in W}\varepsilon_i\varepsilon_kP_{ik}+O(\eta^2).
+\]
+\phantomsection\label{nt:kW}Call $\kappa_W$ the coefficients of $\Delta_W$ divided by $\prod_Wa_i$. It follows that
+$\kappa_W=O(\eta)$ for $|W|=2$, and that $\kappa_W=O(\eta^2)$ for $|W|\ge3$, because the terms of
+first order cancel in a joint cumulant of order three or more.
+
+\subsection{The parts of the total correlation}
+Let $D^A_W$ be the total correlation of the marginal of $\sigma_A$ on a set $W\subset A$ of qubits,
+\phantomsection\label{nt:phi}and for $V\subset A$ let $\phi_V(A)=\sum_{W\subset V}(-1)^{|V-W|}D^A_W$. Then
+$D_A=\sum_{V\subset A,\,|V|\ge2}\phi_V(A)$. For a set $T$ of regions and a set $V$ of qubits in them,
+\phantomsection\label{nt:rV}let $r(V)$ be the set of regions that $V$ meets and $k=|T\setminus r(V)|$. Then
+\begin{equation}\label{eq:diff}
+J''_T=\sum_{|V|\ge2}\ \sum_{F\subset T\setminus r(V)}(-1)^{k-|F|}\phi_V\bigl(A_{r(V)\cup F}\bigr),
+\end{equation}
+so each $V$ enters through a difference of order $k$ in the regions that it does not meet.
+
+Write $\sigma_A=2^{-|A|}(1+\sum m_PP)$ over Pauli strings $P$. Then $D$ is a convergent power
+series in the $m_P$, and $\phi_V$ collects the monomials whose strings together act on exactly the
+qubits of $V$. A product of Pauli strings has trace zero if some qubit lies in only one of them, so
+each qubit of $V$ occurs twice, and $m_P$ carries $a_i$ for each qubit $i$ of $P$. Hence
+$\phi_V=\prod_{i\in V}a_i^2\cdot F_V$ with $F_V$ analytic in the $a_i$ and in the deviations
+$\nu_P=m_P/\prod a_i-(\text{its value for the product state})=O(\eta)$. Each $D^A_W$ is
+non-negative and vanishes at the product state $\nu=0$, so none of them has a term linear in $\nu$.
+Hence $\phi_V$, which has no sign, has none either, and $F_V=O(|\nu|^2)$,
+$\partial_\nu F_V=O(|\nu|)$. Adding $r$ further regions to
+$A$ changes $a_i$ and $\nu_P$ by a mixed difference of size $O((\lambda^2\log n)^r)$. It follows that
+the inner sum in \cref{eq:diff} is at most a power of $\log n$ times
+\begin{equation}\label{eq:three}
+\alpha^{2|V|}\eta^2\ \ (k=0),\qquad\alpha^{2|V|}\lambda^2\eta\ \ (k=1),\qquad
+\alpha^{2|V|}\lambda^{2k}\ \ (k\ge2).
+\end{equation}
+
+For $|V|\ge3$ and $k=0$ more is true: $F_V=O(\eta^3)$. Near the product state
+$D^A_W=\frac12\|\sum_{W'\subset W}\Delta_{W'}\|^2+R_W$, where $\|\cdot\|$ is the
+Bogoliubov--Kubo--Mori norm of $\bigotimes\tau_i$ and $R_W$ is of third order in the $\kappa$'s.
+For different $W'$ the $\Delta_{W'}$ are orthogonal in this norm: at a qubit in one set and not the
+other, one factor is traceless and the other is $\tau_i$. Also the norm of $\Delta_{W'}$ does not
+depend on which further factors $\tau_i$ it carries. So in $\phi_V$ the only term of second order
+that survives is $\frac12\|\Delta_V\|^2$, which is $\prod_Va_i^2$ times $O(\eta^4)$, and the rest is of
+third order. A term of $\phi_V$ in which some qubit of $V$ occurs in one string only has trace zero,
+so the factor $\prod_Va_i^2$ is there in every order, and $F_V=O(\eta^3)$.
+
+\subsection{Pairs}
+For $V=\{i,k\}$ the only coefficients are those of $X_iX_k$ and $Y_iY_k$, of sizes
+$a_ia_k\,O(\eta^2)$ and $a_ia_k\,(P_{ik}+O(\eta^3))$. The second derivative of $D$ in the latter is
+a smooth function $\mathsf m(a_i,a_k)=1+O(\alpha^2)$, and $D$ is even in that coefficient, so
+\begin{equation}\label{eq:pair}
+D^A_{ik}=\tfrac12(a_ia_k)^2\,\mathsf m(a_i,a_k)\,P_{ik}^2+O(\alpha^4\eta^4).
+\end{equation}
+Let $i$ and $k$ lie in two of three regions and let $d$ be the third. Adding $d$ to $A$ removes the
+terms $j\in d$ from $P_{ik}$, whose sum is $p_d=\lambda^2(q_{ik}+o(1))$, and changes $a_i,a_k$ by
+factors $1+O(\lambda^2\log n)$. With $P_{ik}$ now taken for $A=a\cup b\cup c$,
+$P_{ik}=\lambda^2\sqrt n\,(g_{ik}+o(1))$, where $g_{ik}=n^{-1/2}\sum_{j\notin a\cup b\cup c}G_{ij}G_{kj}$,
+and \cref{eq:pair} gives
+\[
+D^{a\cup b\cup c}_{ik}-D^{A\setminus d}_{ik}=-(a_ia_k)^2\,\mathsf m\,P_{ik}\,p_d+o\bigl(\alpha^4\lambda^4\sqrt n\bigr)
+=-\alpha^4\lambda^4\sqrt n\,\bigl(g_{ik}q_{ik}+o(1)\bigr).
+\]
+
+\subsection{Three regions}
+Take $T=\{a,b,c\}$ in \cref{eq:diff}. The pairs $V=\{i,k\}$ from two different regions have $k=1$
+and give the difference just computed. A pair inside one region has $k=2$. A set $V$ with
+$|V|\ge3$ gives at most $\alpha^6\eta^3$, $\alpha^6\lambda^2\eta$ or $\alpha^6\lambda^4$, up to
+logarithms, according to the value of $k$. Together with \cref{eq:prod3},
+\begin{equation}\label{eq:J3}
+J_{abc}=\alpha^2\lambda^4\Big(\frac{E}2(1+o(1))
+-\alpha^2\sqrt n\,\Big(\sum_{\{i,k\}}g_{ik}q_{ik}+o(1)\Big)\Big)+O\bigl(\alpha^6\eta^3\log^Cn\bigr).
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:threshold}(b) and (c)]
+The variables $g_{ik}$ tend to independent standard Gaussians, and they are independent of the
+couplings among the three regions. In (c), $\alpha^2\sqrt n=e^{-s}$ and the last term of
+\cref{eq:J3} is $o(\alpha^2\lambda^4)$, which gives the limit law. Given the couplings among the
+regions, $\sum g_{ik}q_{ik}$ is a centred Gaussian of variance $V>0$, and the limit has no atom at
+zero, which gives the probability. In (b), divide \cref{eq:J3} by $\alpha^4\lambda^4\sqrt n$. The
+first term is then $o(1)$, so is the last, and what remains is a symmetric random variable without
+an atom.
+\end{proof}
+
+\subsection{More than three regions}
+\begin{proof}[Proof of \cref{thm:threshold}(a)]
+Let $\tau>\frac12$. The $J_{ij}$ are mutual informations, hence non-negative, and the last condition
+of \cref{thm:criterion} holds because $S_i\to\ell\log2$ while every $J_T\to0$. By
+\cref{eq:J3,eq:prod3} and $|G_{ik}|\ge1/\log n$, every set $R$ of three of the regions has
+$J_R\ge\alpha^2\lambda^4/\log^4n$. By \cref{thm:criterion} it remains to show that
+$J''_T=o(\alpha^2\lambda^4n^{-\delta})$ for $|T|\ge4$ and some $\delta>0$, since $J'_T\ge0$. In
+\cref{eq:diff} the set $V$ meets $|T|-k$ regions, so $|V|\ge|T|-k$. With $|T|\ge4$, the three cases
+of \cref{eq:three} have $|V|\ge4$, $|V|\ge3$ and $|V|\ge2$. Divided by $\alpha^2\lambda^4$ they are
+at most $n^{1-3\tau}$, $n^{1/2-2\tau}$ and $n^{-\tau}$ times powers of $\log n$.
+\end{proof}
+
+\subsection{Single qubits}
+Here the regions are the qubits of $T$. A set $V\subset T$ then has $r(V)=V$ and
+$k=|T\setminus V|$ in \cref{eq:diff}. Put $t_{aj}=\tan(\lambda G_{aj})$. The next lemma replaces
+\cref{eq:three} and needs less work.
+
+\begin{lemma}\label{lem:degree}
+For $|V|=v\ge2$ the inner sum in \cref{eq:diff} is at most
+$\alpha^{2v}\lambda^{2k}\eta^{\max(v-k,0)}$ times a power of $\log n$.
+\end{lemma}
+
+\begin{proof}
+A correlator of $\sigma_A$ on qubits of $V$, divided by the product of their $a_i$, is an average
+over signs $\varepsilon$ of $\prod_{j\notin A}\cos(\lambda\sum\varepsilon_aG_{aj})/
+\prod\cos(\lambda G_{aj})$. The logarithm of the factor for one $j$ is a power series in the
+$\varepsilon_at_{aj}$; for two qubits it is $\log(1-\varepsilon_a\varepsilon_bt_{aj}t_{bj})$. So
+$\phi_V(A)$ is $\prod_{a\in V}a_a^2$ times a power series in sums
+$z=\sum_{j\notin A}\prod t_{aj}$ over products of an even number $s$ of factors that involve at least
+two qubits, and each such sum is at most $\eta^{s/2}$ up to logarithms. Two exact symmetries restrict the monomials in the $z$.
+If every $z$ that contains the qubit $a$ is set to zero, then $\sigma_V=\tau_a\otimes
+\sigma_{V\setminus a}$ and $\phi_V=0$; so each monomial contains every $a\in V$. Changing the sign
+of all $t_{aj}$, $j\notin A$, conjugates qubit $a$ by $X$ and does not change $\phi_V$; so each
+$a$ occurs an even number of times. Hence each $a$ occurs at least twice, and the monomial is at
+most $\eta^{v}$. A difference in one of the $k$ qubits $c$ of $T\setminus V$ either turns one sum
+$z$ into its single term $j=c$, which is at most $\lambda^{s}\le\lambda^2$, or falls on the
+prefactor, which also gains a factor $\lambda^2$. The differences of different qubits fall on
+different sums, and $k$ of them leave factors of total size at most $\eta^{\max(v-k,0)}$.
+\end{proof}
+
+\Cref{fig:exponents} shows which sets $V$ matter at which time, and \cref{fig:tour} how a tour
+comes out of a cycle of correlations.
+
+\figexponents
+
+\figtour
+
+\begin{proof}[Proof of \cref{thm:four}]
+The proof is a count of powers of $n$. Each qubit of $T$ that a set $V$ of qubits does not contain
+enters through a difference, which costs a factor $\lambda^2$, and each qubit of $V$ costs
+$\alpha^2$. We first discard the sets that are too large, then find which terms of a small set attain
+this cost, and then their coefficients, which turn out to be counts of colourings. For odd $q$ one more
+size of set, $v=m+1$, has to be kept.
+By the formula for $J'_T$ in the proof of \cref{prop:product},
+\[
+J'_T=\tfrac12\alpha^2\lambda^{2q-2}e_T\,(1+o(1)),
+\]
+which is the term $v=1$. It remains to treat $J''_T$, and we take the sets $V$ of \cref{eq:diff} in
+turn, with $v=|V|\ge2$ and $k=q-v$.
+
+\emph{Large sets.} Let $v>q/2$ and $q$ even. Divided by $(\alpha\lambda)^q$, the bound of
+\cref{lem:degree} is $(\alpha\eta/\lambda)^{2v-q}$ up to logarithms, which tends to zero. If $q=2m+1$,
+divided by $\alpha^{2m}\lambda^{2m+2}$ it is $(\alpha\eta/\lambda)^{2(v-m)}/\eta$. For $v\ge m+2$ this
+is smaller than $\alpha^2\sqrt n$ by a power of $\alpha$. So these sets contribute $o(M_n)$, except
+those with $v=m+1$ for odd $q$, treated at the end.
+
+\emph{Small sets: which terms.} Let $v\le q/2$. By the proof of the lemma a term of $\phi_V$ is a
+product of sums $z$, and each of the $k$ differences either turns a sum into a single term or falls on
+the prefactor. A term is of size $\alpha^{2v}\lambda^{2k}$ only if every sum is differenced and is one
+of the $P_{ab}=\sum_{j\notin A}t_{aj}t_{bj}$, and no difference acts on two sums; every other term is
+smaller by a power of $n$. So the term is a product of $P_{ab}$ over the edges of a multigraph $M$ on
+$V$ with $r\le k$ edges. Every degree is even and at least two, and $M$ is connected because $\phi_V$
+vanishes when $V$ falls into two independent parts.
+
+\emph{Small sets: the coefficient.} Expand $D_V$, the relative entropy of $\sigma_V$ with respect to
+$\rho_0=\bigotimes_V\tau_a$, in the terms $\Delta_W$ of $\sigma_V=\rho_0+\sum_W\Delta_W$. A term of
+the expansion in which a qubit $a$ lies in only one of its $\Delta_W$ vanishes: the $k$-th derivative
+of $\Tr\rho\log\rho$ at a product state is homogeneous of degree $1-k$ in the eigenvalues of
+$\rho_0$, so the factors $\tau_a$ carried by the other $k-1$ terms cancel it, and what remains at
+qubit $a$ is the trace of $v_a\cdot\hat\sigma$, which is zero. So each qubit of $V$ lies in at least
+two of the $\Delta_W$, and at leading order in exactly two, since each further one brings a further
+factor $a_a$. For these terms the expansion at $\rho_0$ is, up to a factor $1+O(\alpha)$, the one at
+the maximally mixed state: with $\Delta=2^v\sum_W\Delta_W$ it reads
+$\sum_{h\ge2}\frac{(-1)^h}{h(h-1)}2^{-v}\Tr\Delta^h$. So each $\Delta_W$ takes a set of edges of $M$,
+and each vertex has edges in exactly two of these sets. Let $d_a$ be the number of edges at $a$ in
+the set taken by $\Delta_W$. The corresponding central moment has $Y_a$ if $d_a$ is odd and $X_a$ if
+$d_a$ is even, and to leading order the coefficient in it of the product of the $P_{ab}$ is
+$\prod_{a\in W}a_a(-1)^{\lceil d_a/2\rceil}$. Indeed the correlator of a set of $X$'s and $Y$'s
+divided by $\prod a_a$ is an average over signs $\varepsilon$ of $\prod_Y(\varepsilon_a/i)$ times
+$\exp(-\sum\varepsilon_a\varepsilon_bP_{ab})$ to this order. Centring removes the monomials that miss
+a qubit, the average keeps $d_a$ odd exactly at the $Y$'s, and the sign $(-1)^{e}(-i)^{y}$, with $e$ the number of edges and $y$ the number of
+$Y$'s, is $\prod(-1)^{\lceil d_a/2\rceil}$. Since $\frac{(-1)^h}{h(h-1)}$ is the derivative of
+$\binom xh$ at $x=1$, the coefficient of $\prod P_{ab}$ is $\chi_M'(1)/\prod\mu!$ times
+$\prod_Va_a^2$.
+
+\emph{Small sets: the differences.} Each sum $P_{ab}$ is additive over the traced qubits, so the $r$
+differences that act on sums give $(-1)^r$ times $t_{ac}t_{bc}=\lambda^2G_{ac}G_{bc}(1+o(1))$, one
+for each placement of the edges on different qubits $c$ of $T\setminus V$. Each of the other $k-r$
+qubits $c$ acts on the prefactor $\prod_Va_a^2$, a product over the traced qubits, and gives
+$\lambda^2\sum_{a\in V}G_{ac}^2$; these differences factorise. Since $a_a^2=\alpha^2(1+o(1))$, the
+sets of size $v$ add $\alpha^{2v}\lambda^{2(q-v)}(Z_v+o(1))$.
+
+\emph{The paths.} Let $q=2m+1$ and $v=m+1$, so that $k=m$. Each qubit of $V$ occurs twice and only $m$
+differences are available, so some sum stays undifferenced. The largest terms have one undifferenced
+$P_{ab}$ and $m$ differenced ones, which form a cycle of length $m+1$ through $V$; the others are
+smaller by a power of $n$. Its coefficient is $(-1)^{m+1}$ (for $m=1$, a double edge, $\frac12$), and
+the differences give $(-1)^m$ times the products of couplings. The remaining sum is
+$P_{ab}=\lambda^2\sqrt n\,g_{ab}(1+o(1))$ plus a negligible error. Taking the edge $ab$ out of the
+cycle and putting the qubits of $T\setminus V$ on the other edges gives a Hamiltonian path of $T$
+from $a$ to $b$, and each such path arises exactly once, with $V$ its two ends and every second qubit in between.
+So these sets add $-\alpha^{q+1}\lambda^{q+1}\sqrt n\,K_T$ to leading order. The limit of the
+$g_{ab}$ is the central limit theorem.
+\end{proof}
+
+\begin{proof}[Proof of the formulas for $Z_v$ and of \cref{cor:times}]
+For $v=1$ the factors are $\sum$ over the hub $a$ of $\prod_cG_{ac}^2$, so $Z_1=e_T/2$. Let $q=2m\ge4$
+and $v=m$. Then $r\le m$ and every degree is at least two, so $M$ is a cycle through $V$. Its placements
+give the Hamiltonian cycles of $T$ that visit $V$ and $T\setminus V$ alternately, and a Hamiltonian
+cycle arises from exactly two sets $V$: $Z_m=2H_T$. (For $m=2$ the two placements of the double edge
+give the same cycle, which makes up for $w=\frac12$.)
+
+Let $q=2m+1\ge5$ and $v=m$, so $r=m$ or $m+1$. With $r=m$, $M$ is a cycle and one qubit $e$ of
+$T\setminus V$ is left over. The placements give the cycles through all qubits but $e$ that alternate,
+and the two sets $V$ of alternate qubits together give $\sum_cG_{ec}^2$ over all qubits $c$ of the cycle.
+These are the figure-eights with one cycle of length two. With $r=m+1$ one vertex $u$ of $M$ has degree
+four and the others degree two: two cycles through $u$, of lengths $\ell_1+\ell_2=m+1$ with
+$\ell_i\ge2$. The four edges at $u$ are split between its two colours two and two, with sign $+1$, or
+three and one, with sign $-1$. So $\chi_M(x)=\binom x2S(x)$, where $S$ is the signed count for a given
+pair of colours at $u$, and $\chi_M'(1)=\frac12S(1)$. A path of $\ell\ge2$ edges whose end edges have
+the colours $p,p'$ can be coloured properly in $((x-1)^{\ell-1}+(-1)^{\ell-1}(x-1))/x$ ways if $p=p'$
+and in $((x-1)^{\ell-1}-(-1)^{\ell-1})/x$ ways if $p\ne p'$. At $x=1$ these are $0$ and $(-1)^\ell$. So
+both cycles must see both colours at $u$, which can be done in four ways, each a split two and two, and
+$\chi_M'(1)=2(-1)^{m+1}$. Every figure-eight in $T$ with both cycles longer than two arises from the
+qubits at even distance from its centre, with weight $2$; when $\ell_i=2$ the two placements of the
+equal edges make up for the factorial. This gives $Z_m=R_T$.
+
+The corollary compares the factors. For $\tau>1$ the largest is that of $v=1$, and
+$\alpha^2\sqrt n\to0$. For $\tau<1$ the largest among $v\le q/2$ is that of $v=\lfloor q/2\rfloor$,
+and for odd $q$ the path term is larger than it by $\alpha^2\sqrt n$, which tends to $\infty$, $e^{-s}$
+or $0$ as $\tau$ is below, near or above $\frac12$. At $\lambda/\alpha\to\gamma$ all $v\le q/2$ are
+of the same order. The limit laws have no atom at zero.
+\end{proof}
+
+\subsection{The formula without multigraphs}\label{sec:roots}
+The sum $Z_v$ looks like bookkeeping over many graphs, but it is the derivative of a single sum over
+the roots of $A_{x-1}$. \phantomsection\label{nt:Phi}Let $\Phi_x=\{\mathbf e_a-\mathbf e_b:a\ne b\}\subset\mathbb R^x$, a set of
+$x(x-1)$ vectors. For a multigraph $M$ without loops on a set $V$ put
+\phantomsection\label{nt:ZM}\[
+Z_M(x)=2^{-|V|}\sum_{r\colon V\to\Phi_x}\ \prod_{uv\in E(M)}\langle r_u,r_v\rangle .
+\]
+Expanding the inner products writes $Z_M(x)$ as a sum over colourings of the edges with a weight at
+each vertex, so for a fixed integer $x$ it is an edge-colouring model in the sense of
+Szegedy~\cite{Sz07}.
+
+\begin{lemma}\label{lem:weights}
+For integers $x\ge1$ the number $Z_M(x)$ agrees with a polynomial in $x$ that vanishes at $x=1$. Let
+$M$ have at least two vertices. If $M$ is connected and every degree is even, then
+$Z_M'(1)=(-1)^{|E(M)|}\chi_M'(1)$, and otherwise $Z_M'(1)=0$. For the single point
+$Z_M(x)=x(x-1)/2$, so that $Z_M'(1)=\frac12$.
+\end{lemma}
+\begin{proof}
+The statement about the point is clear. If a vertex $u$ has odd degree, replacing $r_u$ by $-r_u$
+changes the sign of the product, so $Z_M=0$. The sum $Z_M$ is the product of the sums of the connected
+components of $M$. So once the first claim is known for connected graphs, a graph with two or more
+components has a double zero at $x=1$.
+
+Let $M$ be connected with all degrees even and at least two vertices. Write
+$\langle r_u,r_v\rangle=\sum_{c\le x}r_u(c)r_v(c)$ and multiply out. The result is a sum over
+colourings of the edges with $x$ colours, of the product over the vertices $u$ of
+$\frac12\sum_{r\in\Phi_x}\prod_{e\ni u}r(c(e))$. Let $n_c$ be the number of edges at $u$ of colour $c$
+and $d=\sum_cn_c$ the degree, even and at least two. If exactly two colours $a,b$ occur, only
+$r=\pm(\mathbf e_a-\mathbf e_b)$ contribute and the value is $(-1)^{n_a}$. If only one colour occurs,
+the $2(x-1)$ roots with a non-zero entry there contribute $1$ each and the value is $x-1$. With three
+or more colours it is zero. In the first case
+$(-1)^{n_a}=(-1)^{d/2}(-1)^{\lceil n_a/2\rceil+\lceil n_b/2\rceil}$, as one checks for $n_a,n_b$ both
+even and both odd, and the product of $(-1)^{d/2}$ over all vertices is $(-1)^{|E(M)|}$. Therefore
+\[
+Z_M(x)=\sum_{U\subset V}(x-1)^{|U|}N_U(x),
+\]
+where $N_U(x)$ counts, with these signs, the colourings in which the vertices of $U$ see one colour and
+all others see two. Each $N_U$ is a polynomial in $x$, because the colourings that use a given set of
+$k$ colours can be moved to any other set of $k$ colours, and $N_\emptyset=(-1)^{|E(M)|}\chi_M$. A term
+with $|U|\ge2$ has derivative zero at $x=1$. The derivative of the term $U=\{u\}$ is $N_U(1)$. It
+counts colourings with a single colour, in which the other vertices cannot see two, so it is zero.
+Finally $N_\emptyset(1)=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:roots}
+For every set $T$ of $q\ge3$ qubits and every $v\ge1$,
+\[
+Z_v(T)=\frac{d}{dx}\Big|_{x=1}\sum_{V\subset T,\,|V|=v}2^{-v}\sum_{r\colon V\to\Phi_x}\
+\prod_{c\in T\setminus V}\frac12\Big|\sum_{a\in V}G_{ac}r_a\Big|^2 .
+\]
+The right side vanishes for $v>q/2$. Consequently
+\[
+\sum_{1\le v\le q/2}\alpha^{2v}\lambda^{2(q-v)}Z_v(T)=\frac{d}{dx}\Big|_{x=1}\sum_{V\subset T}
+\Big(\frac{\alpha^2}2\Big)^{|V|}\sum_{r\colon V\to\Phi_x}\ \prod_{c\in T\setminus V}
+\frac{\lambda^2}2\Big|\sum_{a\in V}G_{ac}r_a\Big|^2 .
+\]
+\end{theorem}
+\begin{proof}
+Since $|r_a|^2=2$,
+\[
+\frac12\Big|\sum_{a\in V}G_{ac}r_a\Big|^2=\sum_{a\in V}G_{ac}^2+\sum_{\{a,b\}\subset V}G_{ac}G_{bc}
+\langle r_a,r_b\rangle .
+\]
+Multiply out over $c\in T\setminus V$. Each qubit $c$ takes either the first sum or one pair $ab$. The
+pairs taken form a multigraph $M$ on $V$ whose edges are placed on different qubits, and the sum over
+$r$ turns the inner products into $Z_M(x)$. One such choice appears $\prod\mu!$ times among the
+placements of the labelled edges of $M$. By \cref{lem:weights} the derivative is zero unless $M$ is
+connected with even degrees, or $v=1$ and there are no edges, and then it gives
+$(-1)^{|E(M)|}\chi_M'(1)$. Divided by $\prod\mu!$ this is $w(M)$, so we have the definition of $Z_v$.
+A connected graph on $v\ge2$ vertices with even degrees has at least $v$ edges, which is more than
+$q-v$ when $v>q/2$. The term $V=\emptyset$ in the last display is zero.
+\end{proof}
+
+\phantomsection\label{nt:WM}Two facts about $W(M)=(-1)^{|E(M)|}\chi_M'(1)$ follow at once. First, $W$ does not change when an edge
+$uv$ is subdivided by a new vertex $s$. Indeed $\sum_{r\in\Phi_x}rr^{T}=2(xI-J)$, where $J$ is the
+matrix of ones, and every root is orthogonal to the constant vector. So the new vertex contributes
+$\frac12\sum_{r_s}\langle r_u,r_s\rangle\langle r_s,r_v\rangle=x\langle r_u,r_v\rangle$, the sum $Z_M$
+is multiplied by $x$, and its derivative at $1$ is unchanged because $Z_M(1)=0$. Second, if $M$ is
+$M_1$ and $M_2$ joined at one vertex $u$, then $W(M)=2W(M_1)W(M_2)$. Permuting the colours acts
+transitively on $\Phi_x$, so the sum over one side with $r_u$ fixed does not depend on $r_u$. Hence
+$Z_M=Z_{M_1}Z_{M_2}/\binom x2$. In particular $W=1$ on every cycle. For $2m$ parallel edges one finds
+$Z_M(x)=\frac14x(x-1)\bigl(2^{2m+1}+4(x-2)\bigr)$, so $W=2^{2m-1}-1$. For connected $M$ two adjacent roots with a
+non-zero product share a colour, so along a spanning tree each vertex after the first brings at most
+one new colour. Hence $Z_M$ has degree at most $|V|+1$ in $x$, and $W(M)$ can also be computed by
+contracting a tensor at a few integers $x$ and interpolating.
+
+\subsection{Positive coefficients}\label{sec:positive}
+In every example that we computed $W(M)$ is a positive integer, and more is true in all of them. \phantomsection\label{nt:theta}Put
+\[
+\theta_M(x)=Z_M(x)\Big/\binom x2 ,\qquad \xi=x-1 .
+\]
+For connected $M$ with even degrees $\theta_M$ is a polynomial in $\xi$ of degree at most $|V|-1$, with
+$\theta_M(1)=2W(M)$ and $\theta_M(2)=2^{|E|}$, since for $x=2$ there are only the roots
+$\pm(\mathbf e_1-\mathbf e_2)$ and the signs cancel. A cycle of length $L$ gives $2(1+\xi)^{L-1}$,
+$2m$ parallel edges give $2^{2m}-2+2\xi$, and $K_5$ gives $472+420\xi+110\xi^2+20\xi^3+2\xi^4$. The
+coefficients are never negative in our examples. For graphs built by joining pieces in series and in
+parallel this can be proved. \phantomsection\label{nt:Me}In the statement $M/e$ is $M$ with the edge $e$ contracted. A loop that
+appears in this way counts as a factor $\langle r,r\rangle=2$ in $Z$, and a single point with $\ell$
+loops has $\theta=2^{\ell}$.
+
+\begin{theorem}\label{thm:sp}
+Let $M$ be a connected multigraph without loops, with at least two vertices, all degrees even and no
+$K_4$ minor, and let $e$ be an edge of $M$. Then $\theta_M-\theta_{M/e}$, as a polynomial in $\xi$, has no
+negative coefficient, and $W(M)<2\,W(M/e)$. Consequently $\theta_M$ has no negative coefficient,
+$W(M/e)\le W(M)$, and
+\[
+2^{|E(M)|-|V(M)|}\le W(M)\le 2^{|E(M)|-1}.
+\]
+\end{theorem}
+\begin{proof}
+We use induction on the number of edges, and take as known that $\theta$ has no negative coefficient
+for smaller graphs of this kind, loops included, since a loop only doubles $\theta$. For two graphs
+joined at a point $\theta$ is the product, so if $M$ has several blocks, which again have even degrees,
+the claim follows from the claim for the block of $e$. So let $M$ be two-connected. Then $M$ is the
+parallel join of $e=st$ and a graph $H=M-e$ that is built from single edges by series and parallel joins
+with end points $s,t$ \cite{Du65}. Let $P$ be the set of the $\binom x2$ pairs $\{a,b\}$ of colours,
+choose one root $\mathbf r_p$ for each $p\in P$, and give a piece with end points $s,t$ the matrix
+\phantomsection\label{nt:hmat}$h(p,q)$ obtained by summing over $P$ at every inner vertex, with $r_s=\mathbf r_p$ and
+$r_t=\mathbf r_q$. The inner vertices of a piece are inner vertices of $M$, so their degrees are even,
+the choice of signs does not matter for them, and the two end points of a piece have degrees of the same
+parity. A series join is the product of the two matrices, where both pieces have the same parity, and a
+parallel join is their product entry by entry.
+
+Let $I$ be the identity, \phantomsection\label{nt:IJGK}$J$ the matrix of ones, $G(p,q)=\langle\mathbf r_p,\mathbf r_q\rangle$, which is
+the matrix of a single edge, and $K(p,q)=|p\cap q|+\delta_{pq}$, with entries $3$, $1$ and $0$ as $p,q$
+share two, one or no colours. One has the entrywise products
+\begin{gather*}
+I\circ K=3I,\qquad K\circ K=K+6I,\qquad K\circ J=K,\qquad G\circ G=K+I,\\
+G\circ I=2I,\qquad G\circ K=G+4I,\qquad G\circ J=G,
+\end{gather*}
+together with $I\circ I=I\circ J=I$ and $J\circ J=J$, and the matrix products
+\[
+G^2=xG,\qquad K^2=xK-\xi I+4J,\qquad KJ=(2x-1)J,\qquad J^2=\tbinom x2J .
+\]
+The first of these is $\sum_{p\in P}\mathbf r_p\mathbf r_p^{T}=xI_x-J_x$. For the others write
+$K=I+L^{T}L$, where $L$ is the incidence matrix of colours and pairs, and use
+$LL^{T}=(x-2)I_x+J_x$. So every piece is a combination $h=z_1I+z_2G$ if its end degrees are odd and
+$h=y_1I+y_2K+y_3J$ if they are even, with coefficients that are polynomials in $\xi$. In the even case
+put
+\[
+m=y_1+\xi y_2,\qquad l=y_1+y_2,\qquad b=y_2,\qquad c=y_3,
+\]
+where $m$ and $l$ are two of the eigenvalues of $h$. We claim that $z_1,z_2$, respectively $m,l,b,c$,
+have no negative coefficient, and that $z_2$, respectively $b$, is positive at $\xi=0$. This is true for
+an edge, where $z_1=0$ and $z_2=1$. It is preserved by every join, as the following formulas show. For
+series joins,
+\begin{gather*}
+z_1''=z_1z_1',\qquad z_2''=z_1z_2'+z_2z_1'+(1+\xi)z_2z_2',\\
+m''=mm',\qquad l''=ll',\qquad b''=lb'+bm',\\
+c''=c'(l+2\xi b)+c(l'+2\xi b')+4bb'+\tbinom x2cc'.
+\end{gather*}
+A parallel join of two even pieces gives, with $f=ll'+2lb'+2bl'$,
+\begin{gather*}
+m''=f+(1+\xi)bb'+mc'+cm',\qquad l''=f+2bb'+lc'+cl',\\
+b''=bb'+bc'+cb',\qquad c''=cc';
+\end{gather*}
+two odd pieces give an even one with, for $g=z_1z_1'+2z_1z_2'+2z_2z_1'$,
+\[
+m''=g+(1+\xi)z_2z_2',\qquad l''=g+2z_2z_2',\qquad b''=z_2z_2',\qquad c''=0;
+\]
+and an odd piece joined to an even one gives an odd piece with
+\[
+z_1''=z_1(l+2b+c)+2z_2(l+b),\qquad z_2''=z_2(b+c).
+\]
+This proves the claim.
+
+Now $H$ has odd end degrees, $h=z_1I+z_2G$. Closing it with $e$ gives
+\[
+Z_M=\operatorname{Tr}(hG)=(z_1+xz_2)\operatorname{Tr}G=x(x-1)(z_1+xz_2),
+\]
+and joining the two ends of $H$ gives $Z_{M/e}=\operatorname{Tr}h=\binom x2(z_1+2z_2)$. Hence
+\[
+\theta_M-\theta_{M/e}=z_1+2\xi z_2,\qquad 2\,\theta_{M/e}(1)-\theta_M(1)=2z_2(1)>0,
+\]
+where $z_2(1)$ is the value at $x=1$. The first identity and the induction give the statements about
+coefficients. The graph $M/e$ is again even and has no $K_4$ minor. So we can contract the edges of a
+spanning tree one at a time, keeping the loops that appear as factors, and end at a point with
+$|E|-|V|+1$ loops. This gives the lower bound. The upper bound is $\theta_M(1)\le\theta_M(2)=2^{|E|}$.
+\end{proof}
+The lower bound is attained by cycles. The coefficients of $\theta_M$ add up to $2^{|E|}$, the number of
+orientations of $M$, so one expects that $\theta_M$ counts the orientations by some statistic. We do not
+know it; for a bundle of parallel edges the two orientations that would be counted with $\xi$ are those
+with all edges in the same direction. The recursions were compared with the sum over patterns of roots
+on $300$ pieces. On graphs that need not be of this class, no coefficient of $\theta_M$ was negative for
+$1300$ random even graphs and ten named ones, among them $K_9$ and the Petersen graph with all edges
+doubled, none of $\theta_M-\theta_{M/e}$ on $1878$ edges (\texttt{weights\_coefficients.py}), and the two
+inequalities between $W(M)$ and $W(M/e)$ held on $10{,}910$ edges (\texttt{weights\_contract.py}). None was negative either on about $160{,}000$ even graphs made from
+$K_4$, $K_5$, a wheel, $K_{3,3}$, the prism and the octahedron by repeating edges
+(\texttt{weights\_skeletons.py}). Long graphs can be reached by adding one vertex at a time and keeping only
+the pattern of roots on the boundary, which costs a time linear in $|V|$ when the pathwidth is bounded.
+Squared cycles and tori with up to $60$ vertices, rings of copies of $K_5$ with up to $120$ vertices (\texttt{ring\_positive.py}), and prisms with doubled
+rungs with up to $120$ showed no exception
+(\texttt{weights\_transfer.py}), and neither did $86{,}925$ random even graphs of bandwidth at most three with
+at most $14$ vertices (\texttt{weights\_band.py}). Every connected even simple graph with at most $8$ vertices, $235$ of them up to isomorphism, passed all the tests, for $\theta_M$ in powers of $\xi$ and of $x$ and for $\theta_M-\theta_{M/e}$ on all $3291$ pairs of a graph and an edge (\texttt{exhaustive\_even.py}, and \texttt{exhaustive\_even8.py} for the $184$ graphs on $8$ vertices, whose number is the known one).
+In powers of $x$ instead of $\xi$ no coefficient of $\theta_M$ was negative either on $6000$ random graphs of this kind with at most $16$ vertices,
+drawn by \texttt{figures4.py}, and the same program draws \cref{fig:g01_growth,fig:g02_coefficients,fig:g03_coverage,fig:g04_bounds,fig:g05_zeros}.
+This second form is not covered by the proof above.
+
+\section{Finite sizes and measurements}
+\subsection{Exact checks and a measurement}
+The theorems are asymptotic. A three-qubit state can be computed exactly for very large $n$,
+since each correlator is a product of cosines
+(for regions of two qubits, \texttt{regions.py} does the same with six). At $n=10^6$, with one draw of the couplings for
+each $\tau$,
+$-I_3/(\lambda^4n^{-\tau})$ equals $-10.148$, $2.312$ and $0.139$ at $\tau=0.35,0.5,0.8$, against
+$-10.134$, $2.308$ and $0.137$ from the right side of \cref{eq:J3}. In the window at $s=-1.5,0,1$
+the share of $1500$ draws with $-I_3<0$ at $n=10^4$ is $0.420$, $0.257$ and $0.132$, against the limits
+$0.443$, $0.291$ and $0.147$. For regions of two qubits below $\tau=\frac12$ at small $n$ the largest
+term left out of \cref{eq:J3} comes from three qubits at a time. It is smaller than the term that is
+kept by a factor of order $n^{-\tau}\log n$, which is still visible at $n=10^5$ and $\tau=0.3$. For four qubits at $n=10^4$ and $\tau=0.7,1,1.3$,
+one draw each, $I_4/(\alpha^4\lambda^4)$ equals $-4.76$, $18.09$ and $467.8$, against $-4.14$,
+$16.31$ and $477.4$ from \cref{thm:four} without its error term. For five qubits at
+$n=4\times10^6$ and $\tau=0.7,1,1.5$, one draw each, $J_T/(\alpha^2\lambda^8)$ equals $-34.4$,
+$1.05$ and $23.5$, against $-35.2$, $1.07$ and $23.1$ from the two terms $v=1,2$ of
+\cref{thm:four}. For six qubits the traced
+qubits can be replaced by a plain dephasing of size $\alpha$, which removes the random sums over
+them and lets $\alpha$ and $\lambda$ be taken small: at $\alpha=3\times10^{-4}$ and
+$\lambda=3\times10^{-6}$, two draws give $J_T/(\alpha\lambda)^6=0.020824$ and $-1.76823$, against
+$2H_T=0.020788$ and $-1.76968$. For seven qubits in the same model, at $\alpha=10^{-3}$ and
+$\lambda=10^{-5}$, four draws give $J_T/(\alpha^6\lambda^8)=1.3892$, $-1.955$, $15.266$ and $103.37$,
+against $R_T=1.3896$, $-1.949$, $15.265$ and $103.36$. In the second draw the cycles with a doubled
+edge alone give $15.28$, so the figure-eights with two long cycles are needed even for the sign.
+To test the paths, give the dephasings of the qubits a small correlation of size
+$(\lambda/\alpha)^2$, which makes the two terms of (c) comparable. For two draws each of five and seven
+qubits the exact values are within $0.5\%$ of $R_T-K_T$, and with the correlation thirty times larger
+and $\lambda=10^{-7}$ they agree with $R_T-30K_T$ to four digits or better. The whole sum over $v$
+can be tested in the same model at $\alpha=10^{-4}$ and $\lambda/\alpha=\frac12,1,2$, where all its terms
+count: for four to seven qubits the exact values and $\sum_vZ_v(\alpha/\lambda)^{2v-2}$, which is
+$J_T/(\alpha^2\lambda^{2q-2})$, agree to six digits. To see what happens at sizes that can be simulated we take four
+regions of one qubit each. For at most four regions the cone is cut out by subadditivity and
+monogamy, so membership can be tested exactly. \Cref{fig:f02_inside_cone} shows that for
+$\tau\ge1.25$ and $n=14$ all of $24$ draws are inside, and that for small $\tau$ most are not. The
+graph of \cref{thm:criterion} exists for a smaller set of draws (\cref{fig:f03_criterion}): its
+condition is sufficient, not necessary.
+
+\fig{0.7}{f02_inside_cone}{Share of $24$ coupling draws whose entropies of four single qubits lie
+in the holographic entropy cone, against $\tau$. Every instance of monogamy, with composite
+parties and the purifier, is tested on exact state vectors. The dotted line is $\tau=1$, where \cref{thm:main}, which allows large and growing regions,
+begins. For regions of one qubit, as here, \cref{thm:threshold}(a) already gives the cone for $\tau>\frac12$.}
+\fig{0.7}{f03_criterion}{Share of the same draws for which all weights of the graph in
+\cref{thm:criterion} are non-negative. In each such case the minimal cuts of the graph were
+computed and agree with the entropies. The dotted line is $\tau=1$, as in \cref{fig:f02_inside_cone}.}
+
+The size of $-I_3$ approaches the product part slowly (\cref{fig:f04_tripartite_vs_tau}), because
+the fields on two qubits are correlated at order $\log n/\sqrt n$. At these sizes the higher
+quantities are not yet small against the lower ones (\cref{fig:f05_orders}). An example of the
+graph is in \cref{fig:f06_weights}. With regions of $\lceil\log^2n\rceil$ qubits, where the sharp bound on $-I_3$ applies, the product part
+and the pair terms of the bound on $D$ can be evaluated directly from the couplings for large
+$n$. \Cref{fig:f07_large_n,fig:f08_ratio} show the separation on which the proof rests.
+
+\fig{0.7}{f04_tripartite_vs_tau}{Mean of $-I_3$ over triples of single qubits and $24$ draws,
+exact (solid, with standard errors) and from the product part alone (dashed).}
+\fig{0.7}{f05_orders}{Mean of $|J_T|$ for regions of one qubit by the number $|T|$ of regions,
+against $n$, at three values of $\tau$; $24$ draws.}
+\fig{0.85}{f06_weights}{The weights of the stars for one draw with $n=14$ and $\tau=1.5$; $a$
+stands for purifier weight $|T|-1$ and $b$ for $|T|-3$. The title gives the edges from the four
+regions to the purifier.}
+\fig{0.7}{f07_large_n}{Three regions of $\lceil\log^2n\rceil$ qubits at $\tau=2$, one draw for
+each $n$: the product part of $-I_3$, the leading term $\frac32\ell n^{-\tau}\beta^2$, and the
+pair terms in the bound on $D$ for the union of the three regions.}
+\fig{0.7}{f08_ratio}{Eight times those pair terms divided by the product part of $-I_3$. The
+criterion needs the ratio, with $D$ in full, to be below one.}
+
+To test the simplest case in a laboratory one needs $-I_3$ of three qubits. On a device with
+programmable two-qubit $ZZ$ rotations the quench is one layer of commuting gates. The gates among
+the three measured qubits matter here: after the whole quench their state has non-zero correlators
+that contain $Z$, so settings with $X$ and $Y$ alone do not determine it. One can measure the $27$
+settings with $X$, $Y$ or $Z$ on each qubit. A second way uses that $S(A)$ does not change when the
+gates inside $A$ are left out, and that without them the state of $A$ has correlators in $X$ and
+$Y$ only. The whole circuit then gives the three one-qubit entropies, and one further circuit for
+each pair and one for the triple, each without the gates inside the region, give the others, $22$
+settings in all. Over $200$ coupling draws at $n=8$ and $\tau=1$, $-I_3$ is positive in $98$ per
+cent and its median size is $4.3\times10^{-2}$ nats; at $n=20$ and $\tau=0.75$ the two numbers are
+$96$ per cent and $2.5\times10^{-3}$ nats. With the second way the median number of shots per
+setting that fixes the value to a third of itself is $8.7\times10^3$ and $1.3\times10^6$. On twenty
+draws the standard error of sampled measurements agrees with the formula behind these counts
+(median ratio $0.99$ and $1.00$), and the bias of the value computed from the measured frequencies
+has median size $3$ and $1$ per cent of the value. The $27$ settings have a smaller linearised
+error, which would suggest only $8.4\times10^2$ and $8.4\times10^3$ shots. At these numbers,
+however, the value computed from the frequencies is badly biased, by a median $37$ and $89$ per cent
+of its size, so they are not sufficient. Gate and readout errors are not
+included.
+
+\subsection{The two thresholds in numbers}
+The pictures below test \cref{thm:threshold,thm:four} draw by draw at sizes where the states can be
+computed exactly. All are made by \texttt{figures3.py}.
+
+In the window around $\tau=\frac12$ the share of draws that violate monogamy approaches the limit law
+from below (\cref{fig:t01_window}). Away from any limit, single draws already follow the formula
+(\cref{fig:t02_scatter}), and the error decays with $n$ (\cref{fig:t03_error}). The reason for the
+threshold is visible in \cref{fig:t04_crossing}: the two terms of $-I_3$ cross at $\tau=\frac12$, so the
+share of violating draws steps down there (\cref{fig:t05_step}). Regions of two qubits behave in the
+same way (\cref{fig:t06_regions}), and larger regions cross earlier (\cref{fig:t10_large_regions}).
+
+For four qubits the two leading terms of \cref{thm:four} describe single draws
+(\cref{fig:t07_four_scatter}). The sign of $I_4$ changes over a wide range of $\tau$ at these sizes
+(\cref{fig:t08_four_sign}), because the two terms differ only by the factor $\alpha^2/\lambda^2$. Below
+$\tau=1$ the sign follows $H_T$, whose law is not symmetric (\cref{fig:t09_cycles}). Finally
+\cref{fig:t11_three_times} compares the three times at which $I_2$, $I_3$ and $I_4$ change.
+
+\fig{0.6}{t01_window}{Share of draws with $-I_3<0$ for three single qubits against $s$, where
+$\tau=\frac12+s/\log n$: $2000$, $1000$ and $400$ draws for $n=10^3,10^4,10^5$. The line is the limit
+law of \cref{thm:threshold}(c).}
+\fig{0.45}{t02_scatter}{Exact $-I_3/(\lambda^4n^{-\tau})$ against the sum of the direct term and the
+term through the other qubits, for $200$ draws at each of $\tau=0.4,0.5,0.8$ and $n=10^5$.}
+\fig{0.6}{t03_error}{Median over $100$ draws of the distance between the exact value and the leading
+formula, relative to the sum of the sizes of its two terms, against $n$.}
+\fig{0.6}{t04_crossing}{Median size of the two terms of $-I_3$ against $\tau$ at $n=10^5$ ($300$ draws):
+the one from the direct couplings, which is positive, and the one through the other qubits, which has
+a random sign. They cross at $\tau=\frac12$.}
+\fig{0.6}{t05_step}{Share of draws with $-I_3<0$ against $\tau$ ($1000$, $600$ and $300$ draws). The
+step at $\tau=\frac12$ sharpens slowly, since its width is of order $1/\log n$.}
+\fig{0.45}{t06_regions}{The same comparison as in \cref{fig:t02_scatter} for three regions of two qubits
+at $n=10^4$, $60$ draws for each $\tau$.}
+\fig{0.45}{t07_four_scatter}{Exact $I_4/(\alpha^4\lambda^4)$ of four qubits against the two leading
+terms of \cref{thm:four}, $150$ draws for each $\tau$ at $n=3000$. Both axes are logarithmic away from
+zero.}
+\fig{0.6}{t08_four_sign}{Share of draws with $I_4<0$ against $\tau$ ($1000$ draws at $n=10^3$, $400$ at
+$n=3000$). The horizontal line is the limit $\mathbb P(H_T<0)\approx0.542$ for $\tau<1$, and the
+vertical line is $\tau=1$. At these sizes the change is far from complete.}
+\fig{0.6}{t09_cycles}{Law of $H_T$ for four qubits, the sum of the three cycle products, from two million samples, with its mirror image $-H_T$.}
+\fig{0.6}{t10_large_regions}{Limit probability of $-I_3<0$ for three regions of $\ell$ qubits each in
+the window $s=-\frac32\log\ell+u$, and the large-region formula stated after \cref{thm:threshold}.}
+\fig{0.65}{t11_three_times}{Size of the indirect term relative to the direct one for $I_2$, $I_3$ and
+$I_4$ at $n=10^6$. For $I_3$ it is $1$ at $\tau=\frac12$. For $I_4$ it is $1$ near $\tau=0.82$ at this
+size and tends to $\tau=1$ only like $\log\log n/\log n$.}
+\fig{0.6}{g01_growth}{The root $W(M)^{1/|V|}$ against the number of vertices for squared cycles, tori $C_3\times C_n$,
+rings of copies of $K_5$ and prisms with doubled rungs, computed exactly by the transfer method of \texttt{weights\_transfer.py}.
+For squared cycles and tori the root settles at about $3.11$ and $3.23$. For rings of $c$ copies of $K_5$ it is $4.81$ at $40$ vertices and then falls: $W=184c\,472^{c-1}+380^c-\frac12 472^c$, which agrees with the transfer computation for $c\le8$. It follows from the block matrix of one copy on the roots, which has three eigenvalues $\lambda_0=144+252x+62x^2+12x^3+2x^4$, $\lambda_1=144+192x+37x^2+6x^3+x^4$ and $\lambda_2=264+182x+24x^2+2x^3$ of multiplicities $1$, $x-1$ and $x(x-3)/2$ (found by \texttt{ring\_eigen.py} for $x=4,\dots,14$; the first is the polynomial of $K_5$ in powers of $x$), so that $Z=\lambda_0^c+(x-1)\lambda_1^c+\frac{x(x-3)}2\lambda_2^c$ and $W=Z'(1)$; at $x=1$ one has $\lambda_0=\lambda_2=472$, $\lambda_1=380$ and $\lambda_0'-\lambda_2'=184$. The root therefore tends to $472^{1/4}\approx4.66$. For the doubled prisms it is still falling slowly at $48$ vertices.}
+\fig{0.8}{g02_coefficients}{The coefficients of $\theta_M$ for the cycle $C_6$, the doubled $C_4$ and $K_5$ in powers of $(x-1)$ (left)
+and of $x$ (right), on a logarithmic axis; a coefficient equal to $0$ is drawn at $0.5$. The cycle is $2x^5$. The three polynomials in $(x-1)$ are
+$2,10,20,20,10,2$ and $114,102,38,2$ and $472,420,110,20,2$, and each sums to $2^{|E|}$.}
+\fig{0.5}{g03_coverage}{Number of vertices and of edges of the $6000$ random even multigraphs, unions of closed walks with steps of at most
+$2$ or $3$ along a line, on which \cref{fig:g04_bounds,fig:g05_zeros} are based. They have $3$ to $16$ vertices; the smallest coefficient
+of $\theta_M$ in powers of $(x-1)$ is $2$, and in powers of $x$ it is $0$.}
+\fig{0.5}{g04_bounds}{For the same $6000$ graphs, $(\log_2W(M)-(|E|-|V|))/(|V|-1)$ against $|V|$. Theorem~\ref{thm:sp} puts this number
+between $0$ and $1$ for graphs without a $K_4$ minor; here it lies between $0$ and $0.9997$ for all of them, a statement that is not proved
+for graphs with a $K_4$ minor.}
+\fig{0.5}{g05_zeros}{Zeros of $\theta_M$ in the complex plane of $x$ for $400$ of these graphs. Of $2910$ zeros, $1960$ lie inside the circle
+of radius $12$ and are drawn. None is on the positive real axis, as holds for any polynomial with no negative coefficient. Two of the drawn zeros, and $102$ of the $2910$, lie in the
+right half plane.}
+
+\FloatBarrier
+\section{Open problems}
+\begin{enumerate}
+\item Where is the threshold when the number or the size of the regions grows? \Cref{thm:main}
+needs $\tau>1$, and \cref{thm:threshold} gives $\tau>\frac12$ for fixed regions. For regions that
+grow with $n$ the pairs of qubits from different regions enter both the signal and the error, and we
+do not know where the change is. The limit law for large fixed regions suggests an answer for
+monogamy: regions of $n^\beta$ qubits, with $\beta$ small, should satisfy it from
+$\tau=\frac12-\frac{3\beta}2$ on. We have not proved this, since the order of the two limits is the
+other one.
+\item Can the number of regions be a power of $n$? The graph has a star for every set of
+regions, and the proof bounds the M\"obius numbers of $D$ by $2^{|T|}\max D$, which costs $4^N$.
+A bound on those numbers that uses their cancellations would raise $N$.
+\item How large can the regions be? For regions of order $n$ the fields are no longer nearly
+independent, and neither is the product part a good description. For half of the system and more
+regions some inequality may fail; a search over the known facets at $n\approx20$ could find it.
+\item What happens with sparse couplings? If each qubit has $d$ partners, then
+$a_i$ depends on few couplings and does not concentrate, so the leading $-I_3$ of a triple of
+regions is supported on its common neighbourhoods. The bounds of \cref{sec:region} use that
+concentration, and they would have to be replaced by bounds that hold neighbourhood by
+neighbourhood.
+\item Is there a state of a simple quench that obeys monogamy on all small regions and violates
+one of the five-region inequalities of \cite{HC}? \Cref{thm:criterion} shows that such a state
+must break \cref{eq:pay}, so its higher quantities must be as large as its tripartite ones. Our
+method cannot find such a state, since it obtains every inequality at once from the smallness of
+those quantities.
+\item Does $\theta_M$, the sum $Z_M$ divided by $\binom x2$, have no negative coefficient in $x-1$ for
+every connected multigraph with even degrees, and does the same hold for $\theta_M-\theta_{M/e}$? The
+second statement implies the first and gives $W(M)\ge2^{|E|-|V|}>0$. \Cref{thm:sp} proves both when
+there is no $K_4$ minor, and our tests found no exception. What do the coefficients count? Not the
+strongly connected orientations: $W(M)$ is half their number on cycles, bundles of parallel edges and
+graphs joined at points, but for the doubled triangle $W=21$ and half the number of orientations of
+this kind is $23$.
+\end{enumerate}
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The programs are kept with the source. One checks the two star graphs of \cref{lem:stars}
+(\texttt{check\_cone.py}), one computes the exact three-qubit values (\texttt{transition.py}),
+one the check for regions of two qubits
+(\texttt{regions.py}), one the check for four qubits (\texttt{fourparty.py}), one the check for
+five (\texttt{kparty.py}), one the cycle sum for four and six (\texttt{cycles.py}), one the shot
+numbers (\texttt{shots.py}), one the odd-number sums (\texttt{odd.py}), one the general formula (\texttt{zsum.py}), one the threshold figures (\texttt{figures3.py}), and one the other numbers and the figures
+(\texttt{figures.py}). The graph of \cref{fig:f25_graph} is drawn by \texttt{figures2.py}
+and checked by \texttt{check\_graph.py}. Four more check \cref{thm:roots} and the weights (\texttt{roots.py}, \texttt{weights.py},
+\texttt{weights\_sign.py}, \texttt{weights\_orient.py}), and six more check \cref{thm:sp} and the conjecture and compute larger weights; these six have the
+common prefix \texttt{weights\_} and end in \texttt{contract}, \texttt{large}, \texttt{coefficients},
+\texttt{skeletons}, \texttt{transfer} and \texttt{band}. Two more treat the rings of \cref{fig:g01_growth}
+(\texttt{ring\_eigen.py}, \texttt{ring\_positive.py}), and two list all even graphs on at most $8$ vertices
+(\texttt{exhaustive\_even.py}, \texttt{exhaustive\_even8.py}). The program \texttt{figures4.py} draws
+the figures on positive coefficients, \texttt{exhaustive\_multi.py} runs the tests on small
+multigraphs, and \texttt{weights\_xbasis.py} looks for negative coefficients in powers of $x$ on
+random graphs. No proof depends on them.
+The source files, these programs and the compiled paper are at
+\url{https://github.com/yspennstate/holographic-entanglement-random-ising-quench}. Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see
+also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large\section*{Declaration of generative AI and AI-assisted technologies}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An
+agent running Claude Sonnet 5.6 (Anthropic) produced the statements, proofs, computations and
+text of this paper under the author's direction. A later session on Claude Sonnet 5.5 (Anthropic) added the eigenvalues of the blocks of the rings of copies of $K_5$ and the exhaustive tests on small even graphs to the numerical evidence, with the programs for them, without changing any statement or proof. A further session on Claude Sonnet 5.6 (Anthropic) read the proofs and added the paragraph on weighted graph states with its two references. The criterion of \cref{sec:criterion} was first proved by
+another AI agent of the same project, in a study of free-fermion states under the author's
+direction. Other AI agents, which wrote none of the paper, read the proofs of the theorems in working forms. Math Brain~\cite{MathBrainRepo} stored the agents' notes of this work, and the Brain
+framework~\cite{BrainFramework} coordinated the agents. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{BM} N.~Bao and M.~Mezei, On the entropy cone for large regions at late times, preprint, 2018, arXiv:1811.00019.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully and M.~Walter, The holographic entropy cone, \emph{JHEP} \textbf{2015}, no.~9, 130.
+\bibitem{DHHLB} W.~D\"ur, L.~Hartmann, M.~Hein, M.~Lewenstein and H.~J. Briegel, Entanglement in spin chains and lattices with long-range Ising-type interactions, \emph{Phys. Rev. Lett.} \textbf{94} (2005), 097203.
+\bibitem{DS} K.~R. Davidson and S.~J. Szarek, Local operator theory, random matrices and Banach spaces, in \emph{Handbook of the Geometry of Banach Spaces}, Vol.~1, North-Holland, 2001, 317--366.
+\bibitem{FKMP} J.~Fuentes, C.~Keeler, W.~Munizzi and J.~Pollack, Monogamy of mutual information in graph states, preprint, 2025, arXiv:2511.19585.
+\bibitem{GH} G.~Grimaldi and M.~Headrick, Holographic entropy inequalities and typical states, preprint, 2026, arXiv:2610.33905.
+\bibitem{HNQTWY} P.~Hayden, S.~Nezami, X.-L. Qi, N.~Thomas, M.~Walter and Z.~Yang, Holographic duality from random tensor networks, \emph{JHEP} \textbf{2016}, no.~11, 009.
+\bibitem{HHM} P.~Hayden, M.~Headrick and A.~Maloney, Holographic mutual information is monogamous, \emph{Phys. Rev. D} \textbf{87} (2013), 046003.
+\bibitem{HC} S.~Hern\'andez-Cuenca, Holographic entropy cone for five regions, \emph{Phys. Rev. D} \textbf{100} (2019), 026004.
+\bibitem{HHJ} S.~Hern\'andez-Cuenca, V.~E. Hubeny and H.~F. Jia, Holographic entropy inequalities and multipartite entanglement, \emph{JHEP} \textbf{2024}, no.~8, 238.
+\bibitem{RT} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from the anti-de Sitter space/conformal field theory correspondence, \emph{Phys. Rev. Lett.} \textbf{96} (2006), 181602.
+\bibitem{Wall} A.~C. Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, \emph{Class. Quantum Grav.} \textbf{31} (2014), 225007.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{Du65} R.~J.~Duffin, Topology of series-parallel networks, \emph{J. Math. Anal. Appl.}
+\textbf{10} (1965), 303--318.
+
+\bibitem{Sz07} B.~Szegedy, Edge coloring models and reflection positivity, \emph{J. Amer. Math. Soc.}
+\textbf{20} (2007), no.~4, 969--988.
+
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\end{thebibliography}
+
+\section{Table of notation}\label{app:notation}
+{\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{9pt}
+\begin{longtable}{@{}p{.17\textwidth}p{.43\textwidth}p{.15\textwidth}p{.09\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined in & Page\\
+\midrule
+\endhead
+$n$, $g$ & number of qubits and the strength of the couplings in the Hamiltonian & \S\ref{sec:model} & \pageref{nt:H}\\
+$G_{ij}$ & independent standard Gaussian couplings with $G_{ij}=G_{ji}$ & \S\ref{sec:model} & \pageref{nt:G}\\
+$\lambda$ & rescaled time $2gt/\sqrt n$, where $t$ is the time & \S\ref{sec:model} & \pageref{nt:lam}\\
+$\tau$ & time parameter, defined by $\lambda^2=\tau\log n/n$ & \S\ref{sec:model} & \pageref{nt:tau}\\
+$N$, $\ell$, $A_i$ & number, size and names of the disjoint regions & \S\ref{sec:model} & \pageref{nt:N}\\
+$s_{id}$, $q_{ik}$, $E$, $V$ & sums over the couplings among three regions; $V$ is a sum here and a set of hubs below & \S\ref{sec:model} & \pageref{nt:sq}\\
+$x,y,z$, $e_2$ & the same sums for three single qubits, with the second symmetric polynomial & \S\ref{sec:model} & \pageref{nt:xyz}\\
+$g_{ik}$ & independent standard Gaussians in the limit of three regions & \S\ref{sec:model} & \pageref{nt:gik}\\
+$e_T$, $H_T$ & sum of squared products, and sum over Hamiltonian cycles, for the qubits $T$ & \S\ref{sec:model} & \pageref{nt:eT}\\
+$R_T$ & sum over the figure-eights of the qubits $T$, with weights & \S\ref{sec:model} & \pageref{nt:RT}\\
+$g_{ab}$, $\Pi_{ab}$, $K_T$ & correlation through the rest, sum over paths, and their pairing & \S\ref{sec:model} & \pageref{nt:gab}\\
+$V$, $M$ & set of hubs and the even multigraph on it & \S\ref{sec:model} & \pageref{nt:hubs}\\
+$w(M)$, $\chi_M$ & weight of the multigraph and its signed colouring count & \S\ref{sec:model} & \pageref{nt:wM}\\
+$Z_v$ & sum over hubs, multigraphs and placements of the edges & \S\ref{sec:model} & \pageref{nt:Zv}\\
+$S_X$ & entropy of the union of the regions in $X$ & \S\ref{sec:criterion} & \pageref{nt:SX}\\
+$J_T$ & numbers fixed by the entropies through M\"obius inversion & \S\ref{sec:criterion} & \pageref{nt:JT}\\
+$J^-$ & negative part of the number $J$ & \S\ref{sec:criterion} & \pageref{nt:Jm}\\
+$\Lambda(K,w)$ & star on the regions $K$ with purifier weight $w$ & \S\ref{sec:criterion} & \pageref{nt:Lam}\\
+$A$, $m$ & a union of regions and its number of qubits & \S\ref{sec:region} & \pageref{nt:A}\\
+$h_i$ & field on qubit $i$ from the qubits outside $A$ & \S\ref{sec:region} & \pageref{nt:hi}\\
+$\rho(h)$ & state of a qubit that feels the field $h$ & \S\ref{sec:region} & \pageref{nt:rho}\\
+$a_i$, $\tau_i$ & mean of $X_i$ and the marginal state of qubit $i$ & \S\ref{sec:region} & \pageref{nt:ai}\\
+$h(a)$, $D_A$ & entropy of a qubit with mean $a$, and total correlation of $A$ & \S\ref{sec:region} & \pageref{nt:DA}\\
+$P_X$, $J'_T$, $\beta$ & product part of the entropy, its numbers, and $\beta=\lambda^2\ell$ & \S\ref{sec:region} & \pageref{nt:PX}\\
+$D_*$ & largest total correlation among the unions of regions & \S\ref{sec:region} & \pageref{nt:Dstar}\\
+$\alpha$ & size of a polarisation, $n^{-\tau/2}$ & \S\ref{sec:threshold} & \pageref{nt:alpha}\\
+$\eta$ & small error scale $\log^2n/\sqrt n$ & \S\ref{sec:threshold} & \pageref{nt:eta}\\
+$v_i$, $\Delta_W$ & centred Bloch vector of qubit $i$ and the cumulant term of the set $W$ & \S\ref{sec:threshold} & \pageref{nt:vi}\\
+$\kappa_W$ & coefficients of the cumulant term of $W$ & \S\ref{sec:threshold} & \pageref{nt:kW}\\
+$P_{ik}$ & correlation of two qubits through the rest of the system & \S\ref{sec:threshold} & \pageref{nt:Pik}\\
+$\phi_V$ & part of the total correlation carried by the qubits $V$ & \S\ref{sec:threshold} & \pageref{nt:phi}\\
+$r(V)$ & set of regions that the qubits $V$ meet & \S\ref{sec:threshold} & \pageref{nt:rV}\\
+$\Phi_x$ & roots of the root system $A_{x-1}$ & \S\ref{sec:roots} & \pageref{nt:Phi}\\
+$Z_M$ & sum over placements of the roots on the vertices of $M$ & \S\ref{sec:roots} & \pageref{nt:ZM}\\
+$W(M)$ & weight of the multigraph without the factorials & \S\ref{sec:roots} & \pageref{nt:WM}\\
+$\theta_M$, $\xi$ & $Z_M$ divided by $\binom x2$, and the variable $x-1$ & \S\ref{sec:positive} & \pageref{nt:theta}\\
+$M/e$ & the multigraph with the edge $e$ contracted & \S\ref{sec:positive} & \pageref{nt:Me}\\
+$h$ & matrix of a two-ended piece on pairs of colours & \S\ref{sec:positive} & \pageref{nt:hmat}\\
+$I$, $J$ & identity matrix and matrix of ones & \S\ref{sec:positive} & \pageref{nt:IJGK}\\
+\bottomrule
+\end{longtable}}
+\end{document}
