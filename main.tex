@@ -288,7 +288,7 @@ figure-eights are a cycle of length four with a doubled edge to the fifth qubit 
 \[
 R_T=\sum_{C}\ \prod_{ab\in C}G_{ab}\sum_{c\in C}G_{ec}^2,
 \]
-the first sum over the fifteen cycles of length four, and $\mathbb P(R_T<0)$ is about $0.574$. For
+the first sum over the fifteen cycles of length four, and $\mathbb P(R_T<0)$ is about $0.576$. For
 seven qubits the figure-eights made of two cycles of length four appear as well, and
 $\mathbb P(R_T<0)$ is about $0.505$ (one million samples). Between $\tau=\frac12$ and $\tau=1$ the
 entropies of four or five qubits are therefore already those of a graph although the signs of $I_4$
@@ -324,7 +324,7 @@ $\sum_{i\in K}[K\setminus i\subset X]=[k=n_K-1]+n_K[k=n_K]$, so
 $\sum_{i}[K\setminus i\subset X]-(n_K-3)[K\subset X]=[k=n_K-1]+3[k=n_K]$.
 \end{proof}
 
-The stars $\Lambda(K,|K|-1)$ appear in \cite{HHJ}. Already they show that every vector with all
+The stars $\Lambda(K,|K|-1)$ appear in \cite{HHJ}, and \cref{thm:criterion} is also used for free-fermion states in \cite{ShmFF}. Already the first family of stars shows that every vector with all
 $J_T\ge0$ and large enough $S_i$ is holographic. The second family trades a negative $J$ on $k$
 regions for positive ones on $k-1$, and this can be repeated down to three regions. \phantomsection\label{nt:Jm}Write
 $J^-=\max(0,-J)$.
@@ -961,7 +961,7 @@ put
 m=y_1+\xi y_2,\qquad l=y_1+y_2,\qquad b=y_2,\qquad c=y_3,
 \]
 where $m$ and $l$ are two of the eigenvalues of $h$. We claim that $z_1,z_2$, respectively $m,l,b,c$,
-have no negative coefficient, and that $z_2$, respectively $b$, is positive at $\xi=0$. This is true for
+have no negative coefficient, and that $z_2$, respectively $b$ and $l$, are positive at $\xi=0$. This is true for
 an edge, where $z_1=0$ and $z_2=1$. It is preserved by every join, as the following formulas show. For
 series joins,
 \begin{gather*}
@@ -1025,7 +1025,7 @@ each $\tau$,
 $-I_3/(\lambda^4n^{-\tau})$ equals $-10.148$, $2.312$ and $0.139$ at $\tau=0.35,0.5,0.8$, against
 $-10.134$, $2.308$ and $0.137$ from the right side of \cref{eq:J3}. In the window at $s=-1.5,0,1$
 the share of $1500$ draws with $-I_3<0$ at $n=10^4$ is $0.420$, $0.257$ and $0.132$, against the limits
-$0.443$, $0.291$ and $0.147$. For regions of two qubits below $\tau=\frac12$ at small $n$ the largest
+$0.443$, $0.291$ and $0.146$. For regions of two qubits below $\tau=\frac12$ at small $n$ the largest
 term left out of \cref{eq:J3} comes from three qubits at a time. It is smaller than the term that is
 kept by a factor of order $n^{-\tau}\log n$, which is still visible at $n=10^5$ and $\tau=0.3$. For four qubits at $n=10^4$ and $\tau=0.7,1,1.3$,
 one draw each, $I_4/(\alpha^4\lambda^4)$ equals $-4.76$, $18.09$ and $467.8$, against $-4.14$,
@@ -1251,6 +1251,7 @@ framework~\cite{BrainFramework} coordinated the agents. The author set the resea
 \bibitem{RT} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from the anti-de Sitter space/conformal field theory correspondence, \emph{Phys. Rev. Lett.} \textbf{96} (2006), 181602.
 \bibitem{Wall} A.~C. Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, \emph{Class. Quantum Grav.} \textbf{31} (2014), 225007.
 \bibitem{ShmRTN} Y.~Shmalo, Monogamy of mutual information in random tensor networks at every bond dimension, preprint, 2026. \url{https://doi.org/10.5281/zenodo.25737040}
+\bibitem{ShmFF} Y.~Shmalo, Average entanglement of free fermions and the holographic entropy inequalities, preprint, 2026. \url{https://github.com/yspennstate/average-entanglement-free-fermions-holography}
 \bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
 \bibitem{Du65} R.~J.~Duffin, Topology of series-parallel networks, \emph{J. Math. Anal. Appl.}
 \textbf{10} (1965), 303--318.
