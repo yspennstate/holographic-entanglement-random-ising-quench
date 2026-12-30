@@ -1,5 +1,7 @@
 # A sharp threshold for holographic entanglement after a random Ising quench
 
+Paper: [holographic-entanglement-random-ising-quench.pdf](holographic-entanglement-random-ising-quench.pdf)
+
 Yitzchak Shmalo
 
 Qubits start in the plus state and every pair is coupled by an Ising term with an independent Gaussian
